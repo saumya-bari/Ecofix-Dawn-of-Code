@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - EcoFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --bg-color:#0d1117; --text-color:#e2e8f0; --header-bg:rgba(13,17,23,0.95); --card-bg:#1f2937; --border-color:#4b5563; --gradient-start:#6EE7B7; --gradient-end:#3B82F6; }
+        .light-mode { --bg-color:#f3f4f6; --text-color:#111827; --header-bg:rgba(243,244,246,0.95); --card-bg:#e5e7eb; --border-color:#9ca3af; --gradient-start:#10B981; --gradient-end:#6366F1; }
+        body { font-family:'Inter',sans-serif; background-color:var(--bg-color); color:var(--text-color); }
+        .text-gradient { background-image:linear-gradient(to right,var(--gradient-start),var(--gradient-end)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+        .profile-image { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            const t=document.getElementById('theme-toggle'),s=document.getElementById('sun-icon'),m=document.getElementById('moon-icon');
+            const saved=localStorage.getItem('theme');
+            if(saved==='light'){ document.body.classList.add('light-mode'); s.classList.remove('hidden'); m.classList.add('hidden'); }
+            t.addEventListener('click',()=>{ document.body.classList.toggle('light-mode'); const l=document.body.classList.contains('light-mode'); localStorage.setItem('theme',l?'light':'dark'); s.classList.toggle('hidden',!l); m.classList.toggle('hidden',l); });
+            
+            // Load saved profile data
+            const savedProfile = localStorage.getItem('userProfile');
+            if(savedProfile) {
+                const profile = JSON.parse(savedProfile);
+                document.getElementById('first-name').value = profile.firstName || '';
+                document.getElementById('last-name').value = profile.lastName || '';
+                document.getElementById('email').value = profile.email || '';
+                document.getElementById('phone').value = profile.phone || '';
+                document.getElementById('country-code').value = profile.countryCode || '+91';
+                if(profile.profileImage) {
+                    document.getElementById('profile-preview').src = profile.profileImage;
+                }
+            }
+            
+            // Profile image upload handler
+            const profileInput = document.getElementById('profile-input');
+            profileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('profile-preview').src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Save profile handler
+            document.getElementById('profile-form').addEventListener('submit', function(e) {
+                e.preventDefault(); // Prevent form from submitting and reloading the page
+                const profile = {
+                    firstName: document.getElementById('first-name').value,
+                    lastName: document.getElementById('last-name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    countryCode: document.getElementById('country-code').value,
+                    profileImage: document.getElementById('profile-preview').src
+                };
+                
+                localStorage.setItem('userProfile', JSON.stringify(profile));
+                localStorage.setItem('user_name', profile.firstName + ' ' + profile.lastName);
+                localStorage.setItem('user_email', profile.email);
+                localStorage.setItem('user_photo', profile.profileImage);
+
+                // Show success message
+                const successMsg = document.getElementById('success-message');
+                successMsg.classList.remove('hidden');
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 3000);
+            });
+        });
+    </script>
+</head>
+<body>
+    <header class="sticky top-0 z-50 p-6 md:p-8" style="background-color: var(--header-bg);">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="Home.html" class="text-2xl font-extrabold text-[var(--text-color)]">EcoFix</a>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="Home.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Home</a>
+                    <a href="guide.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">AI Guides</a>
+                    <a href="3D-vedios.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">3D AI Videos</a>
+                    <a href="learning/Learning.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Learning</a>
+                    <a href="Local-shops.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Local Shops</a>
+                    <a href="contact.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Contact</a>
+                    <a href="settings.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Settings</a>
+                </div>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-[var(--card-bg)] transition-colors duration-300">
+                    <svg id="moon-icon" class="w-6 h-6 text-[var(--text-color)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="sun-icon" class="w-6 h-6 text-[var(--text-color)] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-10">
+        <section class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-2">Account Settings</h1>
+            <p class="opacity-80">Update your profile information and preferences</p>
+        </section>
+
+        <div class="rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+            <form id="profile-form">
+                <!-- Profile Photo Section -->
+                <div class="flex flex-col items-center mb-8">
+                    <div class="relative mb-4">
+                        <img id="profile-preview" src="https://picsum.photos/seed/default-avatar/120/120.jpg" alt="Profile" class="profile-image border-4" style="border-color: var(--border-color);">
+                        <label for="profile-input" class="absolute bottom-0 right-0 bg-[var(--gradient-start)] text-white p-2 rounded-full cursor-pointer hover:opacity-90 transition-opacity">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </label>
+                        <input type="file" id="profile-input" class="hidden" accept="image/*">
+                    </div>
+                    <p class="text-sm opacity-75">Click the camera icon to upload a new photo</p>
+                </div>
+
+                <!-- Personal Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="first-name" class="block text-sm font-medium mb-1">First Name</label>
+                        <input type="text" id="first-name" class="w-full px-4 py-2 rounded-lg border" style="background-color: var(--bg-color); border-color: var(--border-color);" required>
+                    </div>
+                    <div>
+                        <label for="last-name" class="block text-sm font-medium mb-1">Last Name</label>
+                        <input type="text" id="last-name" class="w-full px-4 py-2 rounded-lg border" style="background-color: var(--bg-color); border-color: var(--border-color);" required>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-6">
+                    <label for="email" class="block text-sm font-medium mb-1">Email Address</label>
+                    <input type="email" id="email" class="w-full px-4 py-2 rounded-lg border" style="background-color: var(--bg-color); border-color: var(--border-color);" required>
+                </div>
+
+                <!-- Phone Number with Country Code -->
+                <div class="mb-8">
+                    <label for="phone" class="block text-sm font-medium mb-1">Phone Number</label>
+                    <div class="flex">
+                        <select id="country-code" class="px-4 py-2 rounded-l-lg border" style="background-color: var(--bg-color); border-color: var(--border-color);">
+                            <option value="+91">+91 India</option>
+                            <option value="+1">+1 USA</option>
+                            <option value="+44">+44 UK</option>
+                            <option value="+61">+61 Australia</option>
+                            <option value="+81">+81 Japan</option>
+                            <option value="+86">+86 China</option>
+                            <option value="+49">+49 Germany</option>
+                            <option value="+33">+33 France</option>
+                            <option value="+7">+7 Russia</option>
+                            <option value="+55">+55 Brazil</option>
+                        </select>
+                        <input type="tel" id="phone" class="flex-1 px-4 py-2 rounded-r-lg border" style="background-color: var(--bg-color); border-color: var(--border-color);" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <div class="flex justify-between items-center">
+                    <button type="button" class="px-6 py-2 rounded-lg border" style="background-color: var(--bg-color); border-color: var(--border-color);">
+                        Cancel
+                    </button>
+                    <button type="submit" id="save-profile" class="px-6 py-2 rounded-lg text-white font-medium" style="background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Success Message -->
+            <div id="success-message" class="hidden mt-4 p-4 rounded-lg" style="background-color: rgba(16, 185, 129, 0.2); border: 1px solid #10B981;">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span>Profile updated successfully!</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-10 mt-10" style="background-color: var(--card-bg);">
+    <footer class="py-10 mt-10" style="background-color: var(--card-bg);">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p>&copy; 2023 EcoFix. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

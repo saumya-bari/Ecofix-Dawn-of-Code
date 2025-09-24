@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Waste AI Guide</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked and DOMPurify CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/lib/marked.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.11/dist/purify.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-theme {
+            background-color: #1A202C;
+            color: #E2E8F0;
+        }
+        
+        /* Custom scrollbar for Webkit browsers */
+        .scrollable-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb {
+            border-radius: 4px;
+        }
+
+        /* Dark Theme Styles */
+        .dark-theme .scrollable-content::-webkit-scrollbar {
+            background-color: #2D3748;
+        }
+
+        .dark-theme .scrollable-content::-webkit-scrollbar-thumb {
+            background-color: #4A5568;
+        }
+
+        /* Light Theme Styles */
+        .light-theme {
+            background-color: #F7FAFC;
+            color: #2D3748;
+        }
+
+        .light-theme .bg-gray-800 {
+            background-color: #E2E8F0;
+        }
+        .light-theme .bg-gray-900 {
+            background-color: #EDF2F7;
+        }
+        .light-theme .text-gray-100 {
+            color: #2D3748;
+        }
+        .light-theme .text-gray-400 {
+            color: #2D3748; /* Darker color for light theme */
+        }
+        .light-theme .text-gray-500 {
+            color: #4A5568; /* Darker color for light theme */
+        }
+        .light-theme .bg-blue-600 {
+            background-color: #3182CE;
+        }
+        .light-theme .bg-blue-600:hover {
+            background-color: #2B6CB0;
+        }
+        .light-theme .border-gray-700 {
+            border-color: #A0AEC0;
+        }
+        .light-theme .text-gray-200 {
+            color: #2D3748;
+        }
+        .light-theme .placeholder-gray-500 {
+            color: #A0AEC0;
+        }
+        .light-theme .text-blue-400 {
+            color: #2B6CB0;
+        }
+        .light-theme .text-blue-400:hover {
+            color: #2C5282;
+        }
+        .light-theme .text-gray-300 {
+            color: #2D3748; /* Darker color for light theme */
+        }
+        .light-theme .border-t {
+            border-color: #A0AEC0;
+        }
+        .light-theme .scrollable-content::-webkit-scrollbar {
+            background-color: #CBD5E0;
+        }
+        .light-theme .scrollable-content::-webkit-scrollbar-thumb {
+            background-color: #A0AEC0;
+        }
+        
+        /* New CSS rule for light theme toggle button icon */
+        .light-theme #theme-toggle svg {
+            color: #2D3748;
+        }
+        .light-theme #theme-toggle:hover svg {
+            color: #4A5568;
+        }
+        
+        .light-theme .text-red-500 {
+            color: #C53030;
+        }
+        .light-theme .text-green-500 {
+            color: #2F855A;
+        }
+        .light-theme .text-red-600 {
+            color: #E53E3E;
+        }
+        .light-theme .bg-red-600 {
+            background-color: #E53E3E;
+        }
+        .light-theme .bg-red-600:hover {
+            background-color: #C53030;
+        }
+        .light-theme .bg-gray-700 {
+            background-color: #A0AEC0;
+        }
+        .light-theme .bg-gray-700:hover {
+            background-color: #718096;
+        }
+
+        /* Star rating styles */
+        .star {
+            color: #a0aec0; /* A neutral gray color for empty stars */
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .star.filled {
+            color: #F6E05E; /* A yellow color for filled stars */
+        }
+
+        /* Fix for content overflow */
+        .scrollable-content {
+            word-wrap: break-word;
+            word-break: break-all;
+            overflow-wrap: break-word;
+            overflow-y: auto; /* This line was added to enable scrolling */
+        }
+        
+        /* Styles for professional edit/delete buttons */
+        .action-button {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-button .tooltip-text {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .action-button:hover .tooltip-text {
+            opacity: 1;
+        }
+
+        .edit-button {
+            background-color: #4A5568;
+        }
+        .dark-theme .edit-button:hover {
+            background-color: #2D3748;
+        }
+        .light-theme .edit-button {
+            background-color: #A0AEC0;
+        }
+        .light-theme .edit-button:hover {
+            background-color: #718096;
+        }
+        .delete-button {
+            background-color: #C53030;
+        }
+        .delete-button:hover {
+            background-color: #9B2C2C;
+        }
+        .light-theme .nav-links a:hover,
+        .light-theme nav a:hover {
+            color: #000 !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-start min-h-screen p-2 sm:p-4 dark-theme">
+    
+    <!-- Navigation Bar -->
+    <nav class="w-full bg-gray-900 p-4 mb-6 rounded-2xl shadow-xl flex flex-col sm:flex-row justify-between items-center max-w-4xl">
+        <div class="text-xl sm:text-2xl font-bold text-gray-100 mb-2 sm:mb-0">
+            EcoFix
+        </div>
+        <div class="flex flex-wrap justify-center space-x-4 items-center">
+            <a href="Home.html" class="text-gray-400 hover:text-white transition-colors">Home</a>
+            <a href="about.html" class="text-gray-400 hover:text-white transition-colors">About</a>
+            <a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+            <button id="theme-toggle" class="text-white font-semibold p-2 rounded-xl transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">
+                <svg id="moon-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3.5a7 7 0 0 0 9.79 9.29z"></path>
+                </svg>
+                <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2m-9-9h2m16 0h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <div class="bg-gray-800 p-4 sm:p-8 rounded-2xl shadow-2xl w-full max-w-4xl flex flex-col items-center flex-grow">
+        <div class="text-center mb-6">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-100 mb-2">E-Waste AI Guide</h1>
+            <p class="text-gray-400 text-sm sm:text-base">Ask anything about electronic waste, and I'll find an answer for you.</p>
+        </div>
+
+        <!-- AI Response Container -->
+        <div id="response-container" class="scrollable-content w-full bg-gray-900 rounded-xl p-6 mb-6 shadow-inner border border-gray-700 max-h-[60vh] h-full break-all">
+            <p class="text-gray-500 italic text-center text-sm sm:text-base">Your AI guide is ready. Type your question below to get started.</p>
+        </div>
+
+        <!-- Input and Search Button -->
+        <div class="flex flex-col sm:flex-row w-full items-center space-y-2 sm:space-y-0 sm:space-x-2">
+            <input type="text" id="query-input" placeholder="e.g., How to recycle a laptop battery?" class="flex-grow w-full p-3 rounded-xl bg-gray-900 text-gray-200 border border-gray-700 focus:outline-none focus:border-blue-500 placeholder-gray-500 transition-colors duration-200">
+            <button id="submit-button" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 disabled:bg-gray-600 disabled:transform-none disabled:cursor-not-allowed flex items-center justify-center">
+                <!-- Search icon SVG -->
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
+                </svg>
+                <span id="button-text">Ask</span>
+            </button>
+        </div>
+        
+        <!-- New Section for Guides from EcoFix -->
+        <div class="w-full mt-4 flex justify-center">
+            <a id="ecofix-guides-link" href="EFix-G.html"  class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 text-center">
+                Guides from EcoFix
+            </a>
+        </div>
+
+        <p id="loading-message" class="mt-2 text-sm text-gray-500 hidden">Thinking...</p>
+    </div>
+
+    <!-- Guide Upload Section -->
+    <div id="guide-section" class="bg-gray-800 p-4 sm:p-8 rounded-2xl shadow-2xl w-full max-w-4xl flex flex-col items-center mt-6">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 mb-2">Share Your Guide</h2>
+            <p class="text-gray-400 text-sm sm:text-base">Help others by sharing your own e-waste recycling guides.</p>
+        </div>
+        <form id="guide-form" class="w-full max-w-2xl">
+            <div class="mb-4">
+                <label for="guide-title" class="block text-gray-300 text-sm font-medium mb-1">Guide Title</label>
+                <input type="text" id="guide-title" required class="w-full p-3 rounded-xl bg-gray-900 text-gray-200 border border-gray-700 focus:outline-none focus:border-blue-500 placeholder-gray-500 transition-colors duration-200">
+            </div>
+            <div class="mb-4">
+                <label for="guide-content" class="block text-gray-300 text-sm font-medium mb-1">Guide Content (Markdown supported)</label>
+                <textarea id="guide-content" rows="8" required class="w-full p-3 rounded-xl bg-gray-900 text-gray-200 border border-gray-700 focus:outline-none focus:border-blue-500 placeholder-gray-500 transition-colors duration-200"></textarea>
+            </div>
+            <div class="flex flex-col sm:flex-row w-full sm:space-x-2 space-y-2 sm:space-y-0">
+                <button type="submit" id="submit-guide-button" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 disabled:bg-gray-600 disabled:transform-none disabled:cursor-not-allowed">
+                    Upload Guide
+                </button>
+                <button type="button" id="cancel-edit-button" class="w-full bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50 hidden">
+                    Cancel
+                </button>
+            </div>
+            <p id="upload-status" class="mt-4 text-center text-sm font-medium"></p>
+        </form>
+    </div>
+
+    <!-- Community Guides Section -->
+    <div id="community-section" class="bg-gray-800 p-4 sm:p-8 rounded-2xl shadow-2xl w-full max-w-4xl flex flex-col items-center mt-6">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-100 mb-2">Community Guides</h2>
+            <p class="text-gray-400 text-sm sm:text-base">Check out guides shared by other users. Rate them to help others find the best content.</p>
+        </div>
+        <div id="community-guides-container" class="w-full space-y-4">
+            <p class="text-gray-500 text-center italic">Loading community guides...</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, addDoc, getDocs, setLogLevel, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Firebase configuration and initialization
+        // Using the provided App ID: 77842492
+        const appId = '77842492'; // Your Firebase App ID
+        const firebaseConfig = {
+            apiKey: 'AIzaSyDHb9Ww23ttVf0kphw99kFWyolbuPTVRtk',
+            authDomain: 'ewaste-guide.firebaseapp.com',
+            projectId: 'ewaste-guide',
+            storageBucket: 'ewaste-guide.appspot.com',
+            messagingSenderId: '1234567890',
+            appId: appId
+        };
+
+        let app;
+        let db;
+        let auth;
+        let userId = null;
+        let editingGuideId = null;
+
+        if (Object.keys(firebaseConfig).length) {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            setLogLevel('Debug');
+            console.log("Firebase app and Firestore initialized with App ID:", appId);
+        } else {
+            console.error("Firebase configuration is missing.");
+            // Disable community features UI
+            const warn = document.getElementById('firebase-warning');
+            const guideSection = document.getElementById('guide-section');
+            const communitySection = document.getElementById('community-section');
+            if (warn) warn.classList.remove('hidden');
+            if (guideSection) guideSection.classList.add('hidden');
+            if (communitySection) communitySection.classList.add('hidden');
+        }
+        
+        // Asynchronous setup for authentication
+        async function setupAuth() {
+            if (auth) {
+                if (typeof __initial_auth_token !== 'undefined') {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log("User authenticated with ID:", userId);
+                        // Start fetching guides once the user is authenticated
+                        fetchAndDisplayGuides(communityGuidesContainer);
+                    } else {
+                        userId = null;
+                        console.log("User is not authenticated. Using anonymous sign-in.");
+                    }
+                });
+            }
+        }
+
+        // Call the auth setup function
+        if (Object.keys(firebaseConfig).length) {
+            setupAuth();
+        }
+
+        // API Configuration
+        // IMPORTANT: Do not expose API keys in client code in production.
+        // This page will no-op if no key is provided via a secure mechanism.
+        const apiKey = 'AIzaSyDHb9Ww23ttVf0kphw99kFWyolbuPTVRtk';
+        const apiUrl = apiKey
+            ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`
+            : '';
+
+        // Get references to DOM elements
+        const queryInput = document.getElementById('query-input');
+        const submitButton = document.getElementById('submit-button');
+        const buttonText = document.getElementById('button-text');
+        const responseContainer = document.getElementById('response-container');
+        const loadingMessage = document.getElementById('loading-message');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const guideForm = document.getElementById('guide-form');
+        const guideTitleInput = document.getElementById('guide-title');
+        const guideContentTextarea = document.getElementById('guide-content');
+        const submitGuideButton = document.getElementById('submit-guide-button');
+        const cancelEditButton = document.getElementById('cancel-edit-button');
+        const uploadStatus = document.getElementById('upload-status');
+        const communityGuidesContainer = document.getElementById('community-guides-container');
+
+        // Function to handle theme switching
+        const toggleTheme = () => {
+            if (body.classList.contains('dark-theme')) {
+                body.classList.remove('dark-theme');
+                body.classList.add('light-theme');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.remove('light-theme');
+                body.classList.add('dark-theme');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'dark');
+            }
+        };
+
+        // Check for saved theme on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                body.classList.remove('dark-theme');
+                body.classList.add('light-theme');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+            } else {
+                body.classList.add('dark-theme');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        });
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+
+        // Function to handle the AI query
+        async function getAiResponse(userQuery) {
+            // If API key missing, show guidance and exit
+            if (!apiUrl) {
+                responseContainer.innerHTML = `<p class="text-red-400">AI is not configured. Please add a secure API key on the server and inject <code>__gemini_api_key</code> at runtime.</p>`;
+                return;
+            }
+
+            // Set loading state
+            submitButton.disabled = true;
+            buttonText.textContent = 'Asking...';
+            loadingMessage.classList.remove('hidden');
+            responseContainer.innerHTML = '<p class="text-gray-500 italic text-center">Thinking...</p>';
+
+            const systemPrompt = "Act as an expert on electronic waste (e-waste). Provide detailed, helpful, and actionable information in response to the user's query. Format your response using headings, bullet points, and lists where appropriate. Be concise but informative.";
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            let retries = 0;
+            const maxRetries = 5;
+            let response;
+            let success = false;
+
+            while (retries < maxRetries && !success) {
+                try {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429) { // Too Many Requests
+                            const delay = Math.pow(2, retries) * 1000;
+                            console.log(`Rate limit hit, retrying in ${delay}ms...`);
+                            await new Promise(res => setTimeout(res, delay));
+                            retries++;
+                        } else {
+                            throw new Error(`API returned status ${response.status}`);
+                        }
+                    } else {
+                        success = true;
+                    }
+                } catch (error) {
+                    console.error('Fetch error:', error);
+                    responseContainer.innerHTML = `<p class="text-red-400">An error occurred. Please try again.</p>`;
+                    break;
+                }
+            }
+            
+            if (!success) {
+                responseContainer.innerHTML = `<p class="text-red-400">Failed to get a response after multiple retries. Please try again later.</p>`;
+                submitButton.disabled = false;
+                buttonText.textContent = 'Ask';
+                loadingMessage.classList.add('hidden');
+                return;
+            }
+
+            const result = await response.json();
+            const candidate = result?.candidates?.[0];
+
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+                const text = candidate.content.parts[0].text;
+                let sources = [];
+                const groundingMetadata = candidate.groundingMetadata;
+
+                if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                    sources = groundingMetadata.groundingAttributions
+                        .map(attribution => ({
+                            uri: attribution.web?.uri,
+                            title: attribution.web?.title,
+                        }))
+                        .filter(source => source.uri && source.title);
+                }
+
+                // Render Markdown and sanitize HTML
+                const renderer = new marked.Renderer();
+                renderer.heading = (text, level) => {
+                    const classes = {
+                        1: "text-2xl font-bold mt-6 mb-2 text-white dark-theme:text-gray-100",
+                        2: "text-xl font-semibold mt-5 mb-2 text-white dark-theme:text-gray-100",
+                        3: "text-lg font-medium mt-4 mb-1 text-white dark-theme:text-gray-100"
+                    };
+                    const classList = body.classList.contains('light-theme') ? '' : classes[level];
+                    return `<h${level} class="${classList || ''}">${text}</h${level}>`;
+                };
+                renderer.list = (body, ordered, start) => {
+                    const tag = ordered ? 'ol' : 'ul';
+                    return `<${tag} class="list-inside list-disc ml-4 text-gray-300 mb-4">${body}</${tag}>`;
+                };
+                renderer.link = (href, title, text) => {
+                    return `<a href="${href}" target="_blank" class="text-blue-400 hover:text-blue-300 underline" title="${title}">${text}</a>`;
+                };
+                renderer.paragraph = (text) => {
+                    return `<p class="mb-4 text-gray-400 leading-relaxed">${text}</p>`;
+                };
+                
+                marked.use({ renderer });
+                
+                let htmlContent = marked.parse(text);
+                const safeHtml = DOMPurify.sanitize(htmlContent);
+
+                if (sources.length > 0) {
+                    const sourcesHtml = sources.map(source => 
+                        `<li class="list-disc list-inside text-gray-500 text-xs sm:text-sm"><a href="${DOMPurify.sanitize(source.uri)}" target="_blank" class="hover:underline">${DOMPurify.sanitize(source.title)}</a></li>`
+                    ).join('');
+                    htmlContent += `<div class="mt-6 pt-4 border-t border-gray-700">
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Sources</p>
+                                        <ul class="space-y-1">${sourcesHtml}</ul>
+                                    </div>`;
+                }
+
+                responseContainer.innerHTML = htmlContent;
+            } else {
+                responseContainer.innerHTML = '<p class="text-gray-400">Sorry, I couldn\'t generate a response. Please try a different query.</p>';
+            }
+
+            // Reset state
+            submitButton.disabled = false;
+            buttonText.textContent = 'Ask';
+            loadingMessage.classList.add('hidden');
+        }
+
+        // Function to handle form submission (upload and update)
+        async function handleGuideFormSubmission(event) {
+            event.preventDefault();
+
+            // This is the primary fix for the "Firebase not initialized" error.
+            // It ensures that both the Firestore database (db) and the user's ID (userId)
+            // are available before attempting to save or update any data.
+            // A race condition could cause this function to run before the
+            // Firebase setup (db and userId) is complete.
+            if (!db || !userId) {
+                console.error("Firebase or user is not initialized. Please wait a moment and try again.");
+                uploadStatus.textContent = "Error: App is not ready. Please wait a moment and try again.";
+                uploadStatus.classList.remove('text-green-500');
+                uploadStatus.classList.add('text-red-500');
+                return;
+            }
+
+            const title = guideTitleInput.value.trim();
+            const content = guideContentTextarea.value.trim();
+
+            if (!title || !content) {
+                uploadStatus.textContent = "Please fill out both the title and content fields.";
+                uploadStatus.classList.remove('text-green-500', 'text-red-500');
+                uploadStatus.classList.add('text-red-500');
+                return;
+            }
+
+            // Set loading state
+            submitGuideButton.disabled = true;
+            submitGuideButton.textContent = "Saving...";
+            uploadStatus.textContent = "";
+
+            try {                
+                if (editingGuideId) {
+                    // Update existing guide
+                    await updateDoc(doc(db, `artifacts/${appId}/public/data/user_guides`, editingGuideId), {
+                        title: title,
+                        content: content
+                    });
+                    uploadStatus.textContent = "Guide updated successfully!";
+                } else {
+                    // Add new guide
+                    await addDoc(collection(db, `artifacts/${appId}/public/data/user_guides`), {
+                        title: title,
+                        content: content,
+                        authorId: userId,
+                        ratingsCount: 0,
+                        ratingsSum: 0,
+                        timestamp: new Date()
+                    });
+                    uploadStatus.textContent = "Guide uploaded successfully!";
+                }
+
+                uploadStatus.classList.remove('text-red-500');
+                uploadStatus.classList.add('text-green-500');
+                
+                // Reset form and editing state
+                resetGuideForm();
+
+            } catch (e) {
+                console.error("Error saving document: ", e);
+                uploadStatus.textContent = `Error saving guide: ${e.message}`;
+                uploadStatus.classList.remove('text-green-500');
+                uploadStatus.classList.add('text-red-500');
+            } finally {
+                submitGuideButton.disabled = false;
+                submitGuideButton.textContent = "Upload Guide";
+            }
+        }
+        
+        // Function to reset the guide form
+        function resetGuideForm() {
+            guideTitleInput.value = '';
+            guideContentTextarea.value = '';
+            editingGuideId = null;
+            submitGuideButton.textContent = "Upload Guide";
+            cancelEditButton.classList.add('hidden');
+        }
+
+        // Function to handle the rating
+        async function handleRating(guideId, rating) {
+            if (!db) return;
+
+            const guideRef = doc(db, `artifacts/${appId}/public/data/user_guides`, guideId);
+            try {
+                await updateDoc(guideRef, {
+                    ratingsCount: increment(1),
+                    ratingsSum: increment(rating)
+                });
+            } catch (e) {
+                console.error("Error updating rating:", e);
+            }
+        }
+        
+        // Function to handle guide deletion
+        async function deleteGuide(guideId) {
+            if (!db) return;
+            
+            try {
+                await deleteDoc(doc(db, `artifacts/${appId}/public/data/user_guides`, guideId));
+                console.log("Guide successfully deleted!");
+            } catch (e) {
+                console.error("Error removing guide: ", e);
+            }
+        }
+        
+        // Function to handle guide editing
+        function editGuide(guide) {
+            guideTitleInput.value = guide.title;
+            guideContentTextarea.value = guide.content;
+            editingGuideId = guide.id;
+            submitGuideButton.textContent = "Update Guide";
+            cancelEditButton.classList.remove('hidden');
+            uploadStatus.textContent = "You are now editing a guide.";
+            uploadStatus.classList.remove('text-green-500', 'text-red-500');
+        }
+
+        // Function to fetch and display guides from Firestore in real-time
+        function fetchAndDisplayGuides(targetContainer) {
+            if (!db) {
+                targetContainer.innerHTML = `<p class="text-red-500 text-center italic">Error: Firebase is not initialized.</p>`;
+                return;
+            }
+            
+            const guidesCollectionRef = collection(db, `artifacts/${appId}/public/data/user_guides`);
+            onSnapshot(guidesCollectionRef, (snapshot) => {
+                const guides = [];
+                snapshot.forEach(doc => {
+                    guides.push({ id: doc.id, ...doc.data() });
+                });
+                
+                targetContainer.innerHTML = '';
+                if (guides.length === 0) {
+                    targetContainer.innerHTML = `<p class="text-gray-500 text-center italic">No community guides have been uploaded yet.</p>`;
+                } else {
+                    // Sort guides by rating (highest first)
+                    guides.sort((a, b) => {
+                        const ratingA = (a.ratingsSum || 0) / (a.ratingsCount || 1);
+                        const ratingB = (b.ratingsSum || 0) / (b.ratingsCount || 1);
+                        return ratingB - ratingA;
+                    });
+                    
+                    guides.forEach(guide => {
+                        const guideElement = document.createElement('div');
+                        guideElement.className = "bg-gray-900 p-6 rounded-xl shadow-inner border border-gray-700";
+                        
+                        const guideHtmlContent = marked.parse(guide.content);
+                        const safeGuideHtml = DOMPurify.sanitize(guideHtmlContent);
+
+                        const ratingsCount = guide.ratingsCount || 0;
+                        const ratingsSum = guide.ratingsSum || 0;
+                        const averageRating = ratingsCount > 0 ? (ratingsSum / ratingsCount).toFixed(1) : 'N/A';
+
+                        const starsHtml = Array.from({ length: 5 }, (_, i) => {
+                            const starValue = i + 1;
+                            const isFilled = starValue <= Math.round(averageRating);
+                            return `<span class="star ${isFilled ? 'filled' : ''}" data-value="${starValue}">★</span>`;
+                        }).join('');
+                        
+                        // Check if the current user is the author to show edit/delete buttons
+                        let actionButtonsHtml = '';
+                        if (userId && guide.authorId === userId) {
+                            actionButtonsHtml = `
+                                <div class="flex space-x-2 mt-4">
+                                    <button class="edit-button action-button group">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828zM15 5.5l-2.5 2.5L12.5 5 15 2.5z"></path>
+                                        </svg>
+                                        <span class="tooltip-text">Edit</span>
+                                    </button>
+                                    <button class="delete-button action-button group">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm6 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        <span class="tooltip-text">Delete</span>
+                                    </button>
+                                </div>
+                            `;
+                        }
+
+                        guideElement.innerHTML = `
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-xl font-bold mb-2 text-gray-100">${DOMPurify.sanitize(guide.title)}</h3>
+                                ${actionButtonsHtml}
+                            </div>
+                            <div class="flex items-center space-x-2 mb-2">
+                                <div class="rating-stars">${starsHtml}</div>
+                                <span class="text-gray-400 text-sm">(${averageRating} / 5) - ${ratingsCount} ratings</span>
+                            </div>
+                            <div class="text-gray-300 mb-4">${safeGuideHtml}</div>
+                            <p class="text-right text-gray-500 text-sm">by ${DOMPurify.sanitize(guide.authorId)}</p>
+                        `;
+
+                        // Add event listeners for the stars
+                        const starElements = guideElement.querySelectorAll('.star');
+                        starElements.forEach(star => {
+                            star.addEventListener('click', () => {
+                                const ratingValue = parseInt(star.dataset.value);
+                                handleRating(guide.id, ratingValue);
+                            });
+                        });
+                        
+                        // Add event listeners for edit and delete buttons if they exist
+                        const editButton = guideElement.querySelector('.edit-button');
+                        if (editButton) {
+                            editButton.addEventListener('click', () => editGuide(guide));
+                        }
+                        
+                        const deleteButton = guideElement.querySelector('.delete-button');
+                        if (deleteButton) {
+                            deleteButton.addEventListener('click', () => deleteGuide(guide.id));
+                        }
+                        
+                        targetContainer.appendChild(guideElement);
+                    });
+                }
+            }, (error) => {
+                console.error("Error fetching community guides:", error);
+                targetContainer.innerHTML = `<p class="text-red-500 text-center italic">Error loading guides: ${error.message}</p>`;
+            });
+        }
+
+        // Event listener for button click
+        submitButton.addEventListener('click', () => {
+            const userQuery = queryInput.value.trim();
+            if (userQuery) {
+                getAiResponse(userQuery);
+            }
+        });
+
+        // Event listener for Enter key in the input
+        queryInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                const userQuery = queryInput.value.trim();
+                if (userQuery) {
+                    getAiResponse(userQuery);
+                }
+            }
+        });
+
+        // Event listener for guide form submission
+        guideForm.addEventListener('submit', handleGuideFormSubmission);
+        
+        // Event listener for cancel edit button
+        cancelEditButton.addEventListener('click', resetGuideForm);
+     
+    </script>
+</body>
+</html>

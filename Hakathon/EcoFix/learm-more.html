@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn More - EcoFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --bg-color:#0d1117; --text-color:#e2e8f0; --header-bg:rgba(13,17,23,0.95); --card-bg:#1f2937; --border-color:#4b5563; --gradient-start:#6EE7B7; --gradient-end:#3B82F6; }
+        .light-mode { --bg-color:#f3f4f6; --text-color:#111827; --header-bg:rgba(243,244,246,0.95); --card-bg:#e5e7eb; --border-color:#9ca3af; --gradient-start:#10B981; --gradient-end:#6366F1; }
+        body { font-family:'Inter',sans-serif; background-color:var(--bg-color); color:var(--text-color); }
+        .text-gradient { background-image:linear-gradient(to right,var(--gradient-start),var(--gradient-end)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            const t=document.getElementById('theme-toggle'),s=document.getElementById('sun-icon'),m=document.getElementById('moon-icon');
+            const saved=localStorage.getItem('theme');
+            if(saved==='light'){ document.body.classList.add('light-mode'); s.classList.remove('hidden'); m.classList.add('hidden'); }
+            t.addEventListener('click',()=>{ document.body.classList.toggle('light-mode'); const l=document.body.classList.contains('light-mode'); localStorage.setItem('theme',l?'light':'dark'); s.classList.toggle('hidden',!l); m.classList.toggle('hidden',l); });
+        });
+    </script>
+</head>
+<body>
+    <header class="sticky top-0 z-50 p-6 md:p-8" style="background-color: var(--header-bg);">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="Home.html" class="text-2xl font-extrabold text-[var(--text-color)]">EcoFix</a>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="Home.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Home</a>
+                    <a href="about.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">About</a>
+                    <a href="learning/Learning.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Learning</a>
+                    <a href="guide.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">AI Guides</a>
+                </div>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-[var(--card-bg)] transition-colors duration-300">
+                    <svg id="moon-icon" class="w-6 h-6 text-[var(--text-color)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="sun-icon" class="w-6 h-6 text-[var(--text-color)] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <section class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Learn <span class="text-gradient">More</span></h1>
+            <p class="text-lg opacity-80">Dive deeper into what EcoFix offers and how it helps you act sustainably.</p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="text-xl font-bold mb-2">Repair, Refurbish, Reuse</h3>
+                <p class="opacity-80 mb-4">Use AI‑powered guidance to safely repair devices and extend their lifespan.</p>
+                <a href="guide.html" class="inline-block px-4 py-2 rounded-lg text-white" style="background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));">Open AI Guide</a>
+            </article>
+            <article class="rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="text-xl font-bold mb-2">Understand E‑Waste</h3>
+                <p class="opacity-80 mb-4">Learn components, workflows, pros/cons and safe handling in detailed guides.</p>
+                <a href="EFix-G.html" class="inline-block px-4 py-2 rounded-lg text-white" style="background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));">Explore Categories</a>
+            </article>
+            <article class="rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="text-xl font-bold mb-2">Find Local Options</h3>
+                <p class="opacity-80 mb-4">Locate nearby shops and collection points to dispose responsibly.</p>
+                <a href="Local-shops.html" class="inline-block px-4 py-2 rounded-lg text-white" style="background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));">Find Shops</a>
+            </article>
+            <article class="rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="text-xl font-bold mb-2">Keep Learning</h3>
+                <p class="opacity-80 mb-4">Access tutorials and resources to build sustainable habits.</p>
+                <a href="learning/Learning.html" class="inline-block px-4 py-2 rounded-lg text-white" style="background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));">Go to Learning</a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="py-10 mt-10" style="background-color: var(--card-bg);">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p>&copy; 2023 EcoFix. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+

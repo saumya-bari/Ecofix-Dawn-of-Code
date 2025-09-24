@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOFIX - E-Waste Management Solutions</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-tertiary: #3d3d3d;
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0b0;
+            --accent: #4caf50;
+            --accent-hover: #5cbf60;
+            --border: #444;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --transition: all 0.3s ease;
+            --yellow: #FFD700;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e0e0e0;
+            --text-primary: #212121;
+            --text-secondary: #616161;
+            --accent: #2e7d32;
+            --accent-hover: #388e3c;
+            --border: #ddd;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --yellow: #FFA000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        /* Horizontal Navigation */
+        .nav-container {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            z-index: 900;
+        }
+
+        .nav-horizontal {
+            display: flex;
+            justify-content: center;
+            padding: 0.5rem 0;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--bg-tertiary);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 120px;
+            padding: 2rem;
+            min-height: calc(100vh - 120px);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* E-Waste Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px var(--shadow);
+        }
+
+        .category-header {
+            background-color: var(--bg-tertiary);
+            padding: 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .category-items {
+            padding: 1rem;
+        }
+
+        .category-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: var(--bg-secondary);
+            margin: 5% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 1200px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--yellow);
+        }
+
+        .modal-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .modal-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--yellow);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .pros, .cons {
+            padding: 1.2rem;
+            border-radius: 6px;
+        }
+
+        .pros {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--accent);
+        }
+
+        .cons {
+            background-color: rgba(244, 67, 54, 0.1);
+            border-left: 4px solid #f44336;
+        }
+
+        .pros ul, .cons ul {
+            list-style-type: none;
+            padding-left: 1.2rem;
+        }
+
+        .pros li, .cons li {
+            position: relative;
+            padding-left: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pros li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .cons li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .process-steps {
+            counter-reset: step;
+        }
+
+        .process-step {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .process-step:before {
+            content: counter(step);
+            counter-increment: step;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Component Section */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .component-card {
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .component-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px var(--shadow);
+        }
+
+        .component-image-container {
+            height: 200px;
+            overflow: hidden;
+            background-color: var(--bg-tertiary);
+        }
+
+        .component-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .component-details {
+            padding: 1.2rem;
+        }
+
+        .component-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .component-description {
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .component-info {
+            margin-top: 0.8rem;
+        }
+
+        .component-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: var(--yellow);
+        }
+
+        .component-info p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* About and Contact Pages */
+        .content-section {
+            background-color: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border-radius: 4px;
+        }
+
+        .submit-btn {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-horizontal {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo"><a href="Home.html" style="color: var(--accent); text-decoration: none;">ECOFIX</a></div>
+        <button class="theme-toggle" id="theme-toggle">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text">Dark Mode</span>
+        </button>
+    </header>
+
+    <!-- Horizontal Navigation -->
+    <nav class="nav-container">
+        <div class="nav-horizontal">
+            <a href="#" class="nav-item active" data-page="home">Home</a>
+            <a href="about.html" class="nav-item">About</a>
+            <a href="contact.html" class="nav-item">Contact</a>
+            <a href="Home.html" class="nav-item" type="_blank">Back</a>
+
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <h1 class="page-title">E-Waste Categories</h1>
+            
+            <div class="categories-grid">
+                <!-- Large Household Appliances -->
+                <div class="category-card" data-category="large-household">
+                    <div class="category-header">1. Large Household Appliances</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="refrigerators">Refrigerators and freezers</div>
+                        <div class="category-item" data-subcategory="air-conditioners">Air conditioners and heat pumps</div>
+                        <div class="category-item" data-subcategory="washing-machines">Washing machines and clothes dryers</div>
+                        <div class="category-item" data-subcategory="dishwashers">Dishwashers</div>
+                        <div class="category-item" data-subcategory="cooking">Electric stoves, ovens, and cookers</div>
+                        <div class="category-item" data-subcategory="microwaves">Microwave ovens</div>
+                    </div>
+                </div>
+
+                <!-- Small Household Appliances -->
+                <div class="category-card" data-category="small-household">
+                    <div class="category-header">2. Small Household Appliances</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="toasters">Toasters and electric kettles</div>
+                        <div class="category-item" data-subcategory="vacuum">Vacuum cleaners</div>
+                        <div class="category-item" data-subcategory="coffee">Coffee makers</div>
+                        <div class="category-item" data-subcategory="personal-care">Electric shavers and hair dryers</div>
+                        <div class="category-item" data-subcategory="fans">Electric fans</div>
+                        <div class="category-item" data-subcategory="irons">Irons</div>
+                    </div>
+                </div>
+
+                <!-- IT and Telecommunication Equipment -->
+                <div class="category-card" data-category="it-telecom">
+                    <div class="category-header">3. IT and Telecommunication Equipment</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="computers">Computers (desktops, laptops, notebooks)</div>
+                        <div class="category-item" data-subcategory="monitors">Monitors and screens</div>
+                        <div class="category-item" data-subcategory="peripherals">Printers, scanners, and copiers</div>
+                        <div class="category-item" data-subcategory="mobile">Mobile phones and tablets</div>
+                        <div class="category-item" data-subcategory="telephones">Telephones and cordless phones</div>
+                        <div class="category-item" data-subcategory="networking">Routers, modems, and networking equipment</div>
+                        <div class="category-item" data-subcategory="answering">Answering machines</div>
+                        <div class="category-item" data-subcategory="fax">Fax machines</div>
+                    </div>
+                </div>
+
+                <!-- Consumer Electronics -->
+                <div class="category-card" data-category="consumer-electronics">
+                    <div class="category-header">4. Consumer Electronics</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="televisions">Televisions (CRT, LCD, LED)</div>
+                        <div class="category-item" data-subcategory="audio">Stereos and audio amplifiers</div>
+                        <div class="category-item" data-subcategory="video">Video and audio recorders (VCRs, DVD players, Hi-Fi recorders)</div>
+                        <div class="category-item" data-subcategory="gaming">Video game consoles</div>
+                        <div class="category-item" data-subcategory="cameras">Cameras (digital and video)</div>
+                        <div class="category-item" data-subcategory="radios">Radios</div>
+                        <div class="category-item" data-subcategory="remotes">Remote controls</div>
+                    </div>
+                </div>
+
+                <!-- Lighting Equipment -->
+                <div class="category-card" data-category="lighting">
+                    <div class="category-header">5. Lighting Equipment</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="fluorescent">Fluorescent lamps (CFLs and tubes)</div>
+                        <div class="category-item" data-subcategory="led">LED lamps and bulbs</div>
+                        <div class="category-item" data-subcategory="hid">High-intensity discharge lamps</div>
+                    </div>
+                </div>
+
+                <!-- Electrical and Electronic Tools -->
+                <div class="category-card" data-category="electrical-tools">
+                    <div class="category-header">6. Electrical and Electronic Tools</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="power-tools">Drills, saws, and sewing machines</div>
+                        <div class="category-item" data-subcategory="welding">Welding equipment</div>
+                        <div class="category-item" data-subcategory="industrial">Tools for riveting, nailing, or spraying</div>
+                        <div class="category-item" data-subcategory="garden">Lawnmowers and other gardening tools with electrical components</div>
+                    </div>
+                </div>
+
+                <!-- Toys, Leisure, and Sports Equipment -->
+                <div class="category-card" data-category="toys-sports">
+                    <div class="category-header">7. Toys, Leisure, and Sports Equipment</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="handheld-games">Handheld video games</div>
+                        <div class="category-item" data-subcategory="trains">Electrical trains or car racing sets</div>
+                        <div class="category-item" data-subcategory="sports">Sports equipment with electrical components</div>
+                        <div class="category-item" data-subcategory="arcade">Coin-slot machines</div>
+                        <div class="category-item" data-subcategory="specialized">Computers for biking, diving, etc.</div>
+                    </div>
+                </div>
+
+                <!-- Medical Devices -->
+                <div class="category-card" data-category="medical-devices">
+                    <div class="category-header">8. Medical Devices (with exceptions)</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="cardiology">Cardiology equipment</div>
+                        <div class="category-item" data-subcategory="dialysis">Dialysis equipment</div>
+                        <div class="category-item" data-subcategory="ventilators">Pulmonary ventilators</div>
+                    </div>
+                </div>
+
+                <!-- Other E-waste -->
+                <div class="category-card" data-category="other-e-waste">
+                    <div class="category-header">9. Other E-waste</div>
+                    <div class="category-items">
+                        <div class="category-item" data-subcategory="batteries">Batteries from all types of devices</div>
+                        <div class="category-item" data-subcategory="cables">Cables, wires, and chargers</div>
+                        <div class="category-item" data-subcategory="circuit-boards">Circuit boards</div>
+                        <div class="category-item" data-subcategory="storage">Electronic data storage devices (hard drives, flash drives)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <h1 class="page-title">About ECOFIX</h1>
+            
+            <div class="content-section">
+                <h2>Our Mission</h2>
+                <p>ECOFIX is dedicated to sustainable e-waste management solutions. We aim to reduce the environmental impact of electronic waste through proper recycling, education, and innovative disposal techniques.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Why E-Waste Matters</h2>
+                <p>Electronic waste contains valuable materials that can be recovered and reused. However, improper disposal can lead to toxic substances leaching into soil and water, posing serious health risks.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Our Process</h2>
+                <p>At ECOFIX, we follow a comprehensive process for handling e-waste:</p>
+                <ol>
+                    <li>Collection of electronic devices from homes and businesses</li>
+                    <li>Sorting based on type and condition</li>
+                    <li>Safe dismantling to separate components</li>
+                    <li>Recovery of valuable materials (metals, plastics, etc.)</li>
+                    <li>Proper disposal of hazardous materials</li>
+                    <li>Refurbishment of functional devices for resale or donation</li>
+                </ol>
+            </div>
+
+            <div class="content-section">
+                <h2>Environmental Impact</h2>
+                <p>By choosing ECOFIX, you're contributing to:</p>
+                <ul>
+                    <li>Reducing landfill waste</li>
+                    <li>Conserving natural resources</li>
+                    <li>Preventing soil and water contamination</li>
+                    <li>Reducing greenhouse gas emissions</li>
+                    <li>Creating jobs in the recycling industry</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <h1 class="page-title">Contact Us</h1>
+            
+            <div class="content-section">
+                <h2>Get in Touch</h2>
+                <p>Have questions about e-waste disposal or want to schedule a pickup? Fill out the form below and we'll get back to you as soon as possible.</p>
+                
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+
+            <div class="content-section">
+                <h2>Our Locations</h2>
+                <p><strong>Hackathon-Project:</strong>  VIT BHOPAL UNIVERSITY, Kotri Kalan, Ashta, Near, Indore Road, Bhopal, Madhya Pradesh 466114 </p>
+                <p><strong>Phone:</strong> (+91) 8766598928</p>
+                <p><strong>Email:</strong> info@ecofix.com</p>
+                <p><strong>Hours:</strong> Monday-Friday: 9AM-5PM, Saturday: 10AM-2PM</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 class="modal-title" id="modal-title">Category Details</h2>
+            <h3 class="modal-subtitle" id="modal-subtitle">Subcategory Information</h3>
+            
+            <div class="modal-section">
+                <h3>Overview</h3>
+                <p id="modal-overview">Detailed information about the category.</p>
+            </div>
+            
+            <div class="modal-section">
+                <h3>Pros and Cons</h3>
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>Pros</h4>
+                        <ul id="modal-pros">
+                            <li>Benefit 1</li>
+                            <li>Benefit 2</li>
+                            <li>Benefit 3</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>Cons</h4>
+                        <ul id="modal-cons">
+                            <li>Issue 1</li>
+                            <li>Issue 2</li>
+                            <li>Issue 3</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h3>Benefits and Major Issues</h3>
+                <p id="modal-benefits">Information about benefits and major issues.</p>
+            </div>
+            
+            <div class="modal-section">
+                <h3>How to Fix the Issues</h3>
+                <p id="modal-solutions">Solutions for addressing the issues.</p>
+            </div>
+            
+            <div class="modal-section">
+                <h3>Dismantle and Assemble Process</h3>
+                <div class="process-steps" id="modal-process">
+                    <div class="process-step">Step 1: Preparation and safety measures</div>
+                    <div class="process-step">Step 2: Initial disassembly</div>
+                    <div class="process-step">Step 3: Component separation</div>
+                    <div class="process-step">Step 4: Material recovery</div>
+                    <div class="process-step">Step 5: Proper disposal of hazardous materials</div>
+                </div>
+                
+                <div class="components-grid" id="components-grid">
+                    <!-- Components will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to dark
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', currentTheme);
+        updateThemeButton(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        });
+
+        function updateThemeButton(theme) {
+            if (theme === 'dark') {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+            } else {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            }
+        }
+
+        // Navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        const pages = document.querySelectorAll('.page');
+
+        navItems.forEach(item => {
+            // Only add event listener if data-page attribute exists (not for Back link)
+            if (item.hasAttribute('data-page')) {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetPage = item.getAttribute('data-page');
+                    
+                    // Update active nav item
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    // Update active page
+                    pages.forEach(page => page.classList.remove('active'));
+                    document.getElementById(targetPage).classList.add('active');
+                });
+            }
+        });
+
+        // Modal
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalOverview = document.getElementById('modal-overview');
+        const modalPros = document.getElementById('modal-pros');
+        const modalCons = document.getElementById('modal-cons');
+        const modalBenefits = document.getElementById('modal-benefits');
+        const modalSolutions = document.getElementById('modal-solutions');
+        const modalProcess = document.getElementById('modal-process');
+        const closeBtn = document.querySelector('.close');
+        const componentsGrid = document.getElementById('components-grid');
+
+        // Category details data
+        const categoryDetails = {
+            'large-household': {
+                title: 'Large Household Appliances',
+                overview: 'Large household appliances are among the most common forms of e-waste. These items contain valuable materials but also pose environmental risks if not properly recycled.',
+                pros: [
+                    'Contain valuable metals like steel, copper, and aluminum',
+                    'Can be refurbished and reused',
+                    'Energy-efficient models reduce electricity consumption',
+                    'Proper recycling prevents refrigerants from entering atmosphere'
+                ],
+                cons: [
+                    'Contain hazardous materials like refrigerants and insulation',
+                    'Bulky items take up significant landfill space',
+                    'Complex disassembly requires specialized equipment',
+                    'Older models may contain ozone-depleting substances'
+                ],
+                benefits: 'Recycling large appliances conserves natural resources, reduces energy consumption, and prevents harmful substances from entering the environment. Metals recovered from these appliances can be used to manufacture new products, reducing the need for virgin materials.',
+                solutions: 'Use certified e-waste recyclers, participate in manufacturer take-back programs, and consider repairing appliances instead of replacing them. Look for energy-efficient models with longer lifespans when purchasing new appliances.',
+                process: [
+                    'Disconnect power source and remove any refrigerants',
+                    'Extract doors and removable components',
+                    'Separate plastic housing from metal frame',
+                    'Remove motor, compressor, and other valuable components',
+                    'Sort materials by type for recycling'
+                ]
+            },
+            'small-household': {
+                title: 'Small Household Appliances',
+                overview: 'Small household appliances are often discarded after a short lifespan, contributing significantly to e-waste streams despite their individual size.',
+                pros: [
+                    'Generally easier to disassemble than large appliances',
+                    'Contain valuable metals and plastics',
+                    'Many components can be refurbished',
+                    'Small size makes storage and transport easier'
+                ],
+                cons: [
+                    'Often contain mixed materials that are hard to separate',
+                    'Some contain hazardous elements like lead in cords',
+                    'Frequent replacement contributes to waste',
+                    'Many end up in general waste instead of recycling'
+                ],
+                benefits: 'Proper recycling of small appliances prevents toxic materials from entering landfills and allows recovery of valuable metals and plastics. Refurbished small appliances can be donated to those in need, extending their useful life.',
+                solutions: 'Repair when possible, donate working appliances, and use specialized e-waste collection points for broken items. Support manufacturers with take-back programs and proper recycling initiatives.',
+                process: [
+                    'Unplug and disassemble outer casing',
+                    'Remove electrical components and cords',
+                    'Separate heating elements and motors',
+                    'Extract metal components for recycling',
+                    'Sort plastics by type for proper recycling'
+                ]
+            },
+            'it-telecom': {
+                title: 'IT and Telecommunication Equipment',
+                overview: 'IT and telecommunication equipment contains high-value materials but also poses significant environmental risks due to hazardous components and rapid technological obsolescence.',
+                pros: [
+                    'High value in precious metals like gold, silver, and palladium',
+                    'Many components can be refurbished and reused',
+                    'Data security concerns drive proper disposal',
+                    'Established recycling infrastructure exists'
+                ],
+                cons: [
+                    'Contain hazardous materials like lead, mercury, and cadmium',
+                    'Rapid technological obsolescence creates constant waste stream',
+                    'Complex electronics require specialized recycling',
+                    'Data security risks if not properly wiped'
+                ],
+                benefits: 'Recycling IT equipment recovers valuable resources, prevents toxic materials from entering the environment, and supports the circular economy. Proper data destruction protects privacy and security.',
+                solutions: 'Use certified data destruction services, participate in manufacturer take-back programs, and consider refurbishing older equipment. Support right-to-repair legislation to extend product lifespans.',
+                process: [
+                    'Back up and securely wipe all data',
+                    'Remove batteries and power supplies',
+                    'Separate plastic casings from metal components',
+                    'Extract circuit boards for precious metal recovery',
+                    'Sort components by material type for recycling'
+                ]
+            },
+            'consumer-electronics': {
+                title: 'Consumer Electronics',
+                overview: 'Consumer electronics include devices with short lifespans and rapid innovation cycles, making them a significant source of e-waste worldwide.',
+                pros: [
+                    'Contain valuable metals and rare earth elements',
+                    'Many components can be refurbished',
+                    'Design improvements often make newer models more energy-efficient',
+                    'Growing consumer awareness drives proper recycling'
+                ],
+                cons: [
+                    'Designed for obsolescence with planned short lifespans',
+                    'Contain hazardous materials like lead and flame retardants',
+                    'Small size makes them easy to discard improperly',
+                    'Rapid innovation creates constant waste stream'
+                ],
+                benefits: 'Recycling consumer electronics conserves natural resources, reduces energy consumption, and prevents toxic materials from entering the environment. Refurbished electronics can extend useful life and reduce overall waste.',
+                solutions: 'Choose durable and repairable products, sell or donate working electronics, and use certified e-waste recyclers for broken items. Support companies with sustainable practices and take-back programs.',
+                process: [
+                    'Remove batteries and power sources',
+                    'Disassemble outer casing carefully',
+                    'Separate screens from other components',
+                    'Extract circuit boards and valuable metals',
+                    'Sort plastics and other materials by type'
+                ]
+            },
+            'lighting': {
+                title: 'Lighting Equipment',
+                overview: 'Lighting equipment contains hazardous materials like mercury but also valuable components that can be recovered through proper recycling.',
+                pros: [
+                    'Energy-efficient LED lighting reduces electricity consumption',
+                    'Contains valuable materials like aluminum and glass',
+                    'Proper recycling prevents mercury contamination',
+                    'Newer technologies have longer lifespans'
+                ],
+                cons: [
+                    'Fluorescent lamps contain toxic mercury',
+                    'Some contain lead and other heavy metals',
+                    'Improper disposal can release harmful substances',
+                    'Rapid technology changes create waste'
+                ],
+                benefits: 'Recycling lighting prevents toxic mercury from entering the environment, conserves resources, and reduces energy consumption. LED lighting lasts longer and uses less energy than traditional lighting.',
+                solutions: 'Use specialized recycling programs for fluorescent lamps, switch to LED lighting where appropriate, and ensure proper disposal of all lighting equipment. Support manufacturer take-back initiatives.',
+                process: [
+                    'Separate lamps from ballasts and fixtures',
+                    'Safely remove mercury from fluorescent tubes',
+                    'Extract aluminum and other metals',
+                    'Sort glass and plastics by type',
+                    'Process electronic components for material recovery'
+                ]
+            },
+            'electrical-tools': {
+                title: 'Electrical and Electronic Tools',
+                overview: 'Electrical tools contain valuable materials but also pose risks due to their design, batteries, and potential for containing hazardous substances.',
+                pros: [
+                    'Contain valuable metals like copper and steel',
+                    'Many can be refurbished and reused',
+                    'Energy-efficient models reduce electricity consumption',
+                    'Proper recycling prevents hazardous material release'
+                ],
+                cons: [
+                    'Often contain rechargeable batteries with hazardous materials',
+                    'May contain asbestos in older models',
+                    'Complex materials make recycling difficult',
+                    'Industrial use increases volume of waste'
+                ],
+                benefits: 'Recycling electrical tools conserves resources, prevents hazardous materials from entering the environment, and reduces the need for new manufacturing. Refurbished tools can be donated to communities in need.',
+                solutions: 'Use battery recycling programs, repair tools when possible, and choose models designed for durability and repairability. Support manufacturer take-back programs for end-of-life products.',
+                process: [
+                    'Remove and safely handle batteries',
+                    'Disassemble outer housing carefully',
+                    'Separate motors and other valuable components',
+                    'Extract metals for recycling',
+                    'Sort plastics and other materials by type'
+                ]
+            },
+            'toys-sports': {
+                title: 'Toys, Leisure, and Sports Equipment',
+                overview: 'Electronic toys and sports equipment contribute to e-waste, often with unique challenges due to their design, materials, and consumer behavior.',
+                pros: [
+                    'Can be educational and promote skill development',
+                    'Many contain valuable materials for recycling',
+                    'Some can be refurbished and donated',
+                    'Energy-efficient designs reduce power consumption'
+                ],
+                cons: [
+                    'Often designed for short-term use',
+                    'Contain small batteries that can be hazardous',
+                    'Complex materials make recycling difficult',
+                    'Frequently discarded in general waste'
+                ],
+                benefits: 'Proper recycling prevents hazardous materials from entering the environment, conserves resources, and allows for material recovery. Refurbished toys can be donated to children in need.',
+                solutions: 'Choose durable and repairable toys, donate working toys instead of discarding, and use specialized recycling programs for broken electronic toys. Support companies with sustainable practices.',
+                process: [
+                    'Remove batteries and power sources',
+                    'Disassemble outer casing carefully',
+                    'Extract electronic components and motors',
+                    'Separate plastics and metals',
+                    'Sort materials by type for recycling'
+                ]
+            },
+            'medical-devices': {
+                title: 'Medical Devices (with exceptions)',
+                overview: 'Medical devices require specialized handling due to potential biohazards, sensitive materials, and strict regulatory requirements for disposal.',
+                pros: [
+                    'Contain valuable metals and materials',
+                    'Some components can be refurbished',
+                    'Proper recycling prevents environmental contamination',
+                    'Specialized recycling processes ensure safety'
+                ],
+                cons: [
+                    'May contain biohazards requiring special handling',
+                    'Often contain sensitive patient data',
+                    'Complex materials make recycling difficult',
+                    'Strict regulations increase disposal costs'
+                ],
+                benefits: 'Proper recycling prevents hazardous materials from entering the environment, conserves valuable resources, and ensures compliance with medical waste regulations. Refurbished equipment can be used in resource-limited settings.',
+                solutions: 'Use certified medical waste processors, follow all regulatory requirements, and consider donation programs for functional equipment. Support manufacturers with take-back programs.',
+                process: [
+                    'Decontaminate devices following medical protocols',
+                    'Remove batteries and electronic components',
+                    'Extract valuable metals and materials',
+                    'Sort plastics and other materials by type',
+                    'Ensure proper disposal of hazardous components'
+                ]
+            },
+            'other-e-waste': {
+                title: 'Other E-waste',
+                overview: 'This category includes miscellaneous electronic components and accessories that often go overlooked but contribute significantly to e-waste streams.',
+                pros: [
+                    'Often contain valuable materials for recycling',
+                    'Small size makes storage and transport easier',
+                    'Many components can be refurbished',
+                    'Collection is relatively straightforward'
+                ],
+                cons: [
+                    'Frequently overlooked in recycling programs',
+                    'Contain mixed materials that are hard to separate',
+                    'Small size makes them easy to discard improperly',
+                    'Often contain hazardous materials like lead'
+                ],
+                benefits: 'Recycling these components prevents valuable resources from going to waste, reduces the need for new materials, and prevents hazardous substances from entering the environment.',
+                solutions: 'Use designated e-waste collection points, participate in community recycling events, and support manufacturer take-back programs for accessories and components.',
+                process: [
+                    'Sort materials by type and composition',
+                    'Extract valuable metals like copper and gold',
+                    'Separate plastics by type',
+                    'Process circuit boards for precious metal recovery',
+                    'Ensure proper disposal of hazardous components'
+                ]
+            }
+        };
+
+        // Subcategory details
+        const subcategoryDetails = {
+            'refrigerators': {
+                name: 'Refrigerators and Freezers',
+                description: 'Major kitchen appliances that require special handling due to refrigerants and insulation materials.'
+            },
+            'air-conditioners': {
+                name: 'Air Conditioners and Heat Pumps',
+                description: 'Cooling systems containing refrigerants, compressors, and complex electrical components.'
+            },
+            'washing-machines': {
+                name: 'Washing Machines and Clothes Dryers',
+                description: 'Laundry appliances with motors, pumps, and control systems that contain valuable metals.'
+            },
+            'dishwashers': {
+                name: 'Dishwashers',
+                description: 'Kitchen appliances with water pumps, heating elements, and control systems.'
+            },
+            'cooking': {
+                name: 'Electric Stoves, Ovens, and Cookers',
+                description: 'Cooking appliances with heating elements, control systems, and various metal components.'
+            },
+            'microwaves': {
+                name: 'Microwave Ovens',
+                description: 'Small cooking appliances with magnetrons, transformers, and control systems.'
+            },
+            'toasters': {
+                name: 'Toasters and Electric Kettles',
+                description: 'Small kitchen appliances with heating elements, timers, and simple control systems.'
+            },
+            'vacuum': {
+                name: 'Vacuum Cleaners',
+                description: 'Cleaning appliances with motors, filters, and various attachments.'
+            },
+            'coffee': {
+                name: 'Coffee Makers',
+                description: 'Beverage appliances with heating elements, water pumps, and control systems.'
+            },
+            'personal-care': {
+                name: 'Electric Shavers and Hair Dryers',
+                description: 'Personal care devices with motors, heating elements, and various attachments.'
+            },
+            'fans': {
+                name: 'Electric Fans',
+                description: 'Cooling appliances with motors, blades, and oscillating mechanisms.'
+            },
+            'irons': {
+                name: 'Irons',
+                description: 'Clothing care appliances with heating elements and temperature controls.'
+            },
+            'computers': {
+                name: 'Computers',
+                description: 'Processing devices with CPUs, memory, storage, and various input/output components.'
+            },
+            'monitors': {
+                name: 'Monitors and Screens',
+                description: 'Display devices with screens, backlighting, and control electronics.'
+            },
+            'peripherals': {
+                name: 'Printers, Scanners, and Copiers',
+                description: 'Document processing devices with printing mechanisms, scanners, and control systems.'
+            },
+            'mobile': {
+                name: 'Mobile Phones and Tablets',
+                description: 'Portable communication devices with batteries, processors, and various sensors.'
+            },
+            'telephones': {
+                name: 'Telephones and Cordless Phones',
+                description: 'Communication devices with keypads, displays, and wireless capabilities.'
+            },
+            'networking': {
+                name: 'Routers, Modems, and Networking Equipment',
+                description: 'Network devices with processors, memory, and various communication interfaces.'
+            },
+            'answering': {
+                name: 'Answering Machines',
+                description: 'Communication devices with recording capabilities and message storage.'
+            },
+            'fax': {
+                name: 'Fax Machines',
+                description: 'Document transmission devices with scanning, printing, and communication capabilities.'
+            },
+            'televisions': {
+                name: 'Televisions',
+                description: 'Display devices with screens, tuners, and various input sources.'
+            },
+            'audio': {
+                name: 'Stereos and Audio Amplifiers',
+                description: 'Audio equipment with amplifiers, speakers, and various input sources.'
+            },
+            'video': {
+                name: 'Video and Audio Recorders',
+                description: 'Recording devices with storage media, recording heads, and control systems.'
+            },
+            'gaming': {
+                name: 'Video Game Consoles',
+                description: 'Entertainment devices with processors, graphics, and various input/output capabilities.'
+            },
+            'cameras': {
+                name: 'Cameras',
+                description: 'Imaging devices with sensors, lenses, and various control systems.'
+            },
+            'radios': {
+                name: 'Radios',
+                description: 'Broadcast reception devices with tuners, amplifiers, and speakers.'
+            },
+            'remotes': {
+                name: 'Remote Controls',
+                description: 'Control devices with buttons, infrared transmitters, and various functions.'
+            },
+            'fluorescent': {
+                name: 'Fluorescent Lamps',
+                description: 'Lighting devices containing mercury vapor and phosphor coatings.'
+            },
+            'led': {
+                name: 'LED Lamps and Bulbs',
+                description: 'Energy-efficient lighting devices with light-emitting diodes and drivers.'
+            },
+            'hid': {
+                name: 'High-Intensity Discharge Lamps',
+                description: 'Powerful lighting devices with gas-filled tubes and ballasts.'
+            },
+            'power-tools': {
+                name: 'Power Tools',
+                description: 'Handheld tools with motors, gears, and various attachments.'
+            },
+            'welding': {
+                name: 'Welding Equipment',
+                description: 'Industrial equipment with transformers, controls, and various safety features.'
+            },
+            'industrial': {
+                name: 'Industrial Tools',
+                description: 'Specialized tools with motors, controls, and various industrial applications.'
+            },
+            'garden': {
+                name: 'Garden Tools',
+                description: 'Outdoor tools with motors, batteries, and various attachments.'
+            },
+            'handheld-games': {
+                name: 'Handheld Games',
+                description: 'Portable gaming devices with processors, displays, and various controls.'
+            },
+            'trains': {
+                name: 'Electrical Trains',
+                description: 'Toy vehicles with motors, controls, and various features.'
+            },
+            'sports': {
+                name: 'Sports Equipment',
+                description: 'Athletic devices with electronics, sensors, and various features.'
+            },
+            'arcade': {
+                name: 'Arcade Machines',
+                description: 'Gaming devices with coin mechanisms, displays, and various controls.'
+            },
+            'specialized': {
+                name: 'Specialized Computers',
+                description: 'Purpose-built computers with specific sensors, displays, and controls.'
+            },
+            'cardiology': {
+                name: 'Cardiology Equipment',
+                description: 'Medical devices for heart monitoring, diagnosis, and treatment.'
+            },
+            'dialysis': {
+                name: 'Dialysis Equipment',
+                description: 'Medical devices for blood filtration and purification.'
+            },
+            'ventilators': {
+                name: 'Ventilators',
+                description: 'Medical devices for breathing assistance and respiratory support.'
+            },
+            'batteries': {
+                name: 'Batteries',
+                description: 'Power storage devices with various chemistries and capacities.'
+            },
+            'cables': {
+                name: 'Cables and Wires',
+                description: 'Conductive materials with various insulation and connectors.'
+            },
+            'circuit-boards': {
+                name: 'Circuit Boards',
+                description: 'Electronic components with conductive traces, components, and various functions.'
+            },
+            'storage': {
+                name: 'Storage Devices',
+                description: 'Data storage devices with various media and interfaces.'
+            }
+        };
+
+        // Category-specific components with relevant images and descriptions
+        const categoryComponents = {
+            'large-household': [
+                {
+                    name: 'Compressor',
+                    description: 'The heart of refrigeration systems that compresses refrigerant gas.',
+                    materials: 'Contains steel, copper tubing, and electric motor with copper windings.',
+                    recycling: 'Steel and copper can be recycled. Refrigerant must be recovered by certified technicians.',
+                    workflow: '1. Recover refrigerant. 2. Remove compressor unit. 3. Separate motor from housing. 4. Sort metals for recycling.',
+                    image: 'https://picsum.photos/seed/refrigerator-compressor/400/300.jpg'
+                },
+                {
+                    name: 'Evaporator Coil',
+                    description: 'Absorbs heat from the interior space to cool it.',
+                    materials: 'Copper or aluminum tubing with aluminum fins, possibly coated with oil.',
+                    recycling: 'Copper/aluminum can be recycled. Fins can be processed separately.',
+                    workflow: '1. Remove from refrigerator. 2. Clean oil residue. 3. Separate tubing from fins. 4. Sort by material type.',
+                    image: 'https://picsum.photos/seed/evaporator-coil/400/300.jpg'
+                },
+                {
+                    name: 'Condenser Coil',
+                    description: 'Releases heat from the refrigerant to the outside environment.',
+                    materials: 'Copper or aluminum tubing with aluminum fins, similar to evaporator.',
+                    recycling: 'Similar to evaporator coil - recover metals separately.',
+                    workflow: '1. Remove from unit. 2. Clean debris. 3. Separate tubing from fins. 4. Process according to material.',
+                    image: 'https://picsum.photos/seed/condenser-coil/400/300.jpg'
+                },
+                {
+                    name: 'Thermostat',
+                    description: 'Controls temperature by regulating power to the compressor.',
+                    materials: 'Plastic housing, electrical contacts, temperature sensor, and wiring.',
+                    recycling: 'Plastic can be recycled. Metals should be separated. Hazardous components may need special handling.',
+                    workflow: '1. Remove from control panel. 2. Separate plastic housing. 3. Extract electronic components. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/refrigerator-thermostat/400/300.jpg'
+                }
+            ],
+            'small-household': [
+                {
+                    name: 'Heating Element',
+                    description: 'Converts electrical energy into heat for cooking or water heating.',
+                    materials: 'Metal alloy coil (nichrome), ceramic insulation, and mounting bracket.',
+                    recycling: 'Metal can be recycled. Ceramic may be ground and used in construction.',
+                    workflow: '1. Disconnect from power. 2. Remove from appliance. 3. Insulate and handle carefully. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/heating-element/400/300.jpg'
+                },
+                {
+                    name: 'Motor',
+                    description: 'Provides mechanical motion for appliances like fans or mixers.',
+                    materials: 'Copper windings, steel core, plastic housing, and bearings.',
+                    recycling: 'Copper and steel can be recycled. Plastic housing can be processed separately.',
+                    workflow: '1. Disconnect from power. 2. Remove from appliance. 3. Separate windings from core. 4. Sort by material.',
+                    image: 'https://picsum.photos/seed/appliance-motor/400/300.jpg'
+                },
+                {
+                    name: 'Control Board',
+                    description: 'Electronic circuit that manages appliance functions and timing.',
+                    materials: 'PCB with copper traces, electronic components, plastic housing.',
+                    recycling: 'PCB can be processed for precious metals. Components should be desoldered if valuable.',
+                    workflow: '1. Disconnect power. 2. Remove from appliance. 3. Desolder valuable components. 4. Process PCB.',
+                    image: 'https://picsum.photos/seed/appliance-control-board/400/300.jpg'
+                },
+                {
+                    name: 'Pump',
+                    description: 'Circulates water or other fluids in appliances like dishwashers.',
+                    materials: 'Plastic or metal housing, impeller, motor, and seals.',
+                    recycling: 'Plastic and metal can be recycled. Motor should be separated for processing.',
+                    workflow: '1. Drain fluids. 2. Remove from appliance. 3. Separate motor from housing. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/water-pump/400/300.jpg'
+                }
+            ],
+            'it-telecom': [
+                {
+                    name: 'CPU',
+                    description: 'Central processing unit that executes instructions and processes data.',
+                    materials: 'Silicon die, gold-plated pins, ceramic packaging, and heat spreader.',
+                    recycling: 'Gold and other precious metals can be recovered. Silicon can be purified.',
+                    workflow: '1. Desolder from motherboard. 2. Remove heat sink/spreader. 3. Use chemical processes to extract materials.',
+                    image: 'https://picsum.photos/seed/cpu-processor/400/300.jpg'
+                },
+                {
+                    name: 'Memory Module',
+                    description: 'Stores data temporarily for active programs and processes.',
+                    materials: 'DRAM chips, PCB with gold traces, plastic housing, and heat spreaders.',
+                    recycling: 'Gold can be recovered from connectors. PCB can be processed for metals.',
+                    workflow: '1. Remove from slot. 2. Separate heat spreaders. 3. Desolder chips if valuable. 4. Process PCB.',
+                    image: 'https://picsum.photos/seed/memory-module/400/300.jpg'
+                },
+                {
+                    name: 'Storage Drive',
+                    description: 'Stores data permanently using magnetic or flash memory technology.',
+                    materials: 'Magnetic platters and read/write heads (HDD), or NAND flash chips (SSD).',
+                    recycling: 'Metals from HDD can be recycled. Flash chips contain valuable materials.',
+                    workflow: '1. Remove from device. 2. Open case carefully. 3. Extract components. 4. Sort by material type.',
+                    image: 'https://picsum.photos/seed/storage-drive/400/300.jpg'
+                },
+                {
+                    name: 'Power Supply Unit',
+                    description: 'Converts AC power to DC voltages required by computer components.',
+                    materials: 'Transformers, capacitors, cooling fan, and various connectors.',
+                    recycling: 'Copper windings can be recycled. Capacitors should be handled separately.',
+                    workflow: '1. Disconnect from power. 2. Remove from case. 3. Discharge capacitors. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/computer-psu/400/300.jpg'
+                }
+            ],
+            'consumer-electronics': [
+                {
+                    name: 'Display Panel',
+                    description: 'Visual output interface showing images and text to the user.',
+                    materials: 'Glass substrate, liquid crystals (LCD), or LEDs (OLED), and backlight.',
+                    recycling: 'Glass can be recycled. Rare earth elements in LCD should be recovered.',
+                    workflow: '1. Remove from device. 2. Separate from backlight if possible. 3. Extract valuable elements.',
+                    image: 'https://picsum.photos/seed/display-panel/400/300.jpg'
+                },
+                {
+                    name: 'Battery',
+                    description: 'Provides portable power for devices like phones and tablets.',
+                    materials: 'Lithium-ion cells, protective circuit board, and plastic casing.',
+                    recycling: 'Lithium, cobalt, and nickel can be recovered. Plastic casing can be recycled.',
+                    workflow: '1. Remove safely. 2. Discharge if necessary. 3. Separate cells from casing. 4. Process at specialized facility.',
+                    image: 'https://picsum.photos/seed/lithium-battery/400/300.jpg'
+                },
+                {
+                    name: 'Speaker',
+                    description: 'Converts electrical signals into sound waves for audio output.',
+                    materials: 'Magnet, voice coil, cone, and crossover circuitry.',
+                    recycling: 'Magnets can be valuable. Metals can be recycled. Plastics can be processed.',
+                    workflow: '1. Remove from device. 2. Separate magnet assembly. 3. Extract crossover circuit. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/speaker-driver/400/300.jpg'
+                },
+                {
+                    name: 'Camera Module',
+                    description: 'Captures images and video using sensors and lenses.',
+                    materials: 'Image sensor, lens assembly, autofocus mechanism, and circuit board.',
+                    recycling: 'Precious metals in sensor can be recovered. Lens glass can be recycled.',
+                    workflow: '1. Remove from device. 2. Separate lens from sensor board. 3. Extract valuable components. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/camera-module/400/300.jpg'
+                }
+            ],
+            'lighting': [
+                {
+                    name: 'Fluorescent Tube',
+                    description: 'Gas-discharge lamp that produces light using fluorescence.',
+                    materials: 'Glass tube containing mercury vapor and phosphor coating.',
+                    recycling: 'Mercury must be recovered separately. Glass can be recycled if not broken.',
+                    workflow: '1. Handle carefully to avoid breakage. 2. Remove end caps. 3. Extract mercury and phosphor. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/fluorescent-tube/400/300.jpg'
+                },
+                {
+                    name: 'LED Chip',
+                    description: 'Semiconductor device that emits light when electricity passes through it.',
+                    materials: 'Gallium nitride substrate, gold wire bonds, and plastic encapsulation.',
+                    recycling: 'Gallium is valuable. Gold can be recovered. Plastic can be processed.',
+                    workflow: '1. Remove from circuit board. 2. Desolder carefully. 3. Separate chip from substrate. 4. Extract valuable materials.',
+                    image: 'https://picsum.photos/seed/led-chip/400/300.jpg'
+                },
+                {
+                    name: 'Ballast',
+                    description: 'Regulates electrical current for fluorescent and HID lamps.',
+                    materials: 'Copper windings, capacitors, and electronic components.',
+                    recycling: 'Copper can be recycled. Capacitors contain hazardous materials requiring special handling.',
+                    workflow: '1. Disconnect from power. 2. Remove from fixture. 3. Discharge capacitors. 4. Sort components.',
+                    image: 'https://picsum.photos/seed/light-ballast/400/300.jpg'
+                },
+                {
+                    name: 'Driver Circuit',
+                    description: 'Converts and regulates power for LED lighting systems.',
+                    materials: 'PCB with electronic components, heat sink, and plastic housing.',
+                    recycling: 'PCB can be processed for metals. Heat sink can be recycled. Plastic can be processed.',
+                    workflow: '1. Remove from fixture. 2. Separate heat sink from PCB. 3. Desolder components. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/led-driver/400/300.jpg'
+                }
+            ],
+            'electrical-tools': [
+                {
+                    name: 'Motor',
+                    description: 'Provides rotational power for tools like drills and saws.',
+                    materials: 'Copper windings, steel core, carbon brushes, and cooling fan.',
+                    recycling: 'Copper and steel can be recycled. Brushes contain carbon that can be processed.',
+                    workflow: '1. Disconnect from power. 2. Remove from tool housing. 3. Separate brushes. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/power-tool-motor/400/300.jpg'
+                },
+                {
+                    name: 'Battery Pack',
+                    description: 'Portable power source for cordless tools and equipment.',
+                    materials: 'Lithium-ion cells, protection circuit, and plastic casing.',
+                    recycling: 'Lithium and cobalt can be recovered. Circuit board can be processed for metals.',
+                    workflow: '1. Discharge battery. 2. Open casing carefully. 3. Separate cells from circuit. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/tool-battery/400/300.jpg'
+                },
+                {
+                    name: 'Switch',
+                    description: 'Controls power flow and tool functions.',
+                    materials: 'Plastic housing, electrical contacts, and mechanical components.',
+                    recycling: 'Plastic can be recycled. Metals can be separated. Hazardous materials may need special handling.',
+                    workflow: '1. Remove from tool. 2. Separate housing from contacts. 3. Extract components. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/tool-switch/400/300.jpg'
+                },
+                {
+                    name: 'Transmission',
+                    description: 'Transfers power from motor to tool output shaft.',
+                    materials: 'Gears, bearings, housing, and lubricants.',
+                    recycling: 'Metals can be recycled. Lubricants must be properly disposed of. Plastics can be processed.',
+                    workflow: '1. Remove from tool. 2. Drain lubricants. 3. Separate gears from housing. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/tool-transmission/400/300.jpg'
+                }
+            ],
+            'toys-sports': [
+                {
+                    name: 'Battery Compartment',
+                    description: 'Houses and connects batteries to power electronic toys.',
+                    materials: 'Plastic housing, metal contacts, and wiring.',
+                    recycling: 'Plastic can be recycled. Metals can be separated. Wiring should be stripped of insulation.',
+                    workflow: '1. Remove from toy. 2. Separate housing. 3. Extract contacts and wiring. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/toy-battery-compartment/400/300.jpg'
+                },
+                {
+                    name: 'Circuit Board',
+                    description: 'Controls toy functions like lights, sounds, and movement.',
+                    materials: 'PCB with components, wiring, and plastic housing.',
+                    recycling: 'PCB can be processed for metals. Components can be desoldered if valuable.',
+                    workflow: '1. Remove from toy. 2. Separate from housing. 3. Desolder components. 4. Process PCB.',
+                    image: 'https://picsum.photos/seed/toy-circuit-board/400/300.jpg'
+                },
+                {
+                    name: 'Motor',
+                    description: 'Provides movement for toys like cars, trains, and robots.',
+                    materials: 'Copper windings, gears, and plastic housing.',
+                    recycling: 'Copper can be recycled. Gears can be processed. Plastic can be recycled.',
+                    workflow: '1. Remove from toy. 2. Separate from gears. 3. Extract windings. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/toy-motor/400/300.jpg'
+                },
+                {
+                    name: 'Speaker',
+                    description: 'Produces sound effects and music in electronic toys.',
+                    materials: 'Magnet, voice coil, and plastic cone.',
+                    recycling: 'Magnet can be valuable. Metals can be recycled. Plastic can be processed.',
+                    workflow: '1. Remove from toy. 2. Separate magnet assembly. 3. Extract cone. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/toy-speaker/400/300.jpg'
+                }
+            ],
+            'medical-devices': [
+                {
+                    name: 'Sensor',
+                    description: 'Monitors physiological parameters like heart rate or blood pressure.',
+                    materials: 'Electrodes, signal processing circuitry, and biocompatible housing.',
+                    recycling: 'Precious metals in sensors can be recovered. Circuit board can be processed.',
+                    workflow: '1. Decontaminate device. 2. Remove from housing. 3. Extract sensor elements. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/medical-sensor/400/300.jpg'
+                },
+                {
+                    name: 'Display',
+                    description: 'Shows vital signs and device parameters to medical staff.',
+                    materials: 'LCD or LED screen, protective glass, and control interface.',
+                    recycling: 'Screen components can be recycled. Rare earth elements should be recovered.',
+                    workflow: '1. Remove from device. 2. Separate from control panel. 3. Extract screen. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/medical-display/400/300.jpg'
+                },
+                {
+                    name: 'Pump',
+                    description: 'Precisely delivers fluids for medication or dialysis.',
+                    materials: 'Biocompatible tubing, precision motor, and control system.',
+                    recycling: 'Metals can be recycled. Tubing should be disposed of properly. Control system can be processed.',
+                    workflow: '1. Drain and clean fluids. 2. Remove from device. 3. Separate motor from tubing. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/medical-pump/400/300.jpg'
+                },
+                {
+                    name: 'Battery',
+                    description: 'Provides backup power for portable medical devices.',
+                    materials: 'Lithium cells, protection circuit, and medical-grade housing.',
+                    recycling: 'Lithium and other metals can be recovered. Circuit can be processed.',
+                    workflow: '1. Remove from device. 2. Discharge if necessary. 3. Separate cells from housing. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/medical-battery/400/300.jpg'
+                }
+            ],
+            'other-e-waste': [
+                {
+                    name: 'Battery',
+                    description: 'Power storage component from various electronic devices.',
+                    materials: 'Lithium-ion, nickel-cadmium, or alkaline chemistry with metal casings.',
+                    recycling: 'Valuable metals like lithium, cobalt, and nickel can be recovered. Casings can be recycled.',
+                    workflow: '1. Sort by chemistry type. 2. Discharge if necessary. 3. Separate cells from casing. 4. Process accordingly.',
+                    image: 'https://picsum.photos/seed/electronic-battery/400/300.jpg'
+                },
+                {
+                    name: 'Cable',
+                    description: 'Conductive wires with insulation for connecting devices.',
+                    materials: 'Copper or aluminum conductors, plastic insulation, and connectors.',
+                    recycling: 'Metals can be recycled. Insulation can be processed. Connectors can be valuable.',
+                    workflow: '1. Sort by type (power, data, etc.). 2. Strip insulation from conductors. 3. Separate connectors. 4. Sort materials.',
+                    image: 'https://picsum.photos/seed/electrical-cable/400/300.jpg'
+                },
+                {
+                    name: 'Circuit Board',
+                    description: 'Printed circuit board containing electronic components and traces.',
+                    materials: 'Fiberglass substrate, copper traces, solder, and various components.',
+                    recycling: 'Gold, silver, and copper can be recovered. Components can be desoldered if valuable.',
+                    workflow: '1. Remove from device. 2. Desolder components. 3. Shred board. 4. Use chemical processes to extract metals.',
+                    image: 'https://picsum.photos/seed/circuit-board/400/300.jpg'
+                },
+                {
+                    name: 'Storage Device',
+                    description: 'Data storage media like hard drives and flash drives.',
+                    materials: 'Magnetic platters and read/write heads (HDD), or flash memory chips.',
+                    recycling: 'Metals from HDD can be recycled. Flash chips contain valuable materials.',
+                    workflow: '1. Remove from device. 2. Open case carefully. 3. Extract components. 4. Sort by material type.',
+                    image: 'https://picsum.photos/seed/storage-device/400/300.jpg'
+                }
+            ]
+        };
+
+        // Category cards
+        const categoryCards = document.querySelectorAll('.category-card');
+        
+        categoryCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                const category = card.getAttribute('data-category');
+                const subcategoryItem = e.target.closest('.category-item');
+                
+                if (subcategoryItem) {
+                    const subcategory = subcategoryItem.getAttribute('data-subcategory');
+                    const subcategoryDetail = subcategoryDetails[subcategory];
+                    
+                    if (subcategoryDetail) {
+                        modalSubtitle.textContent = subcategoryDetail.name;
+                    }
+                } else {
+                    modalSubtitle.textContent = 'General Information';
+                }
+                
+                const details = categoryDetails[category];
+                
+                if (details) {
+                    modalTitle.textContent = details.title;
+                    modalOverview.textContent = details.overview;
+                    
+                    // Update pros
+                    modalPros.innerHTML = '';
+                    details.pros.forEach(pro => {
+                        const li = document.createElement('li');
+                        li.textContent = pro;
+                        modalPros.appendChild(li);
+                    });
+                    
+                    // Update cons
+                    modalCons.innerHTML = '';
+                    details.cons.forEach(con => {
+                        const li = document.createElement('li');
+                        li.textContent = con;
+                        modalCons.appendChild(li);
+                    });
+                    
+                    modalBenefits.textContent = details.benefits;
+                    modalSolutions.textContent = details.solutions;
+                    
+                    // Update process steps
+                    modalProcess.innerHTML = '';
+                    details.process.forEach(step => {
+                        const div = document.createElement('div');
+                        div.className = 'process-step';
+                        div.textContent = step;
+                        modalProcess.appendChild(div);
+                    });
+                    
+                    // Create component cards based on category
+                    componentsGrid.innerHTML = '';
+                    const categorySpecificComponents = categoryComponents[category] || [];
+                    
+                    if (categorySpecificComponents.length > 0) {
+                        categorySpecificComponents.forEach(component => {
+                            const imageQuery = encodeURIComponent(`${component.name} ${details.title}`);
+                            const imageUrl = `https://source.unsplash.com/400x300/?${imageQuery}`;
+                            const componentCard = document.createElement('div');
+                            componentCard.className = 'component-card';
+                            componentCard.innerHTML = `
+                                <div class="component-image-container">
+                                    <img src="${imageUrl}" alt="${component.name}" class="component-image" onerror="this.onerror=null;this.src='${component.image}';">
+                                </div>
+                                <div class="component-details">
+                                    <div class="component-name">${component.name}</div>
+                                    <div class="component-description">${component.description}</div>
+                                    <div class="component-info">
+                                        <h4>Materials</h4>
+                                        <p>${component.materials}</p>
+                                        <h4>Recycling</h4>
+                                        <p>${component.recycling}</p>
+                                        <h4>Workflow</h4>
+                                        <p>${component.workflow}</p>
+                                    </div>
+                                </div>
+                            `;
+                            componentsGrid.appendChild(componentCard);
+                        });
+                    } else {
+                        // Fallback to generic components if no category-specific ones are defined
+                        const genericComponents = [
+                            {
+                                name: 'Power Supply',
+                                description: 'Converts AC power to DC for internal components.',
+                                materials: 'Contains copper wiring, aluminum heat sinks, steel casing, and capacitors.',
+                                recycling: 'Copper and aluminum can be recovered. Capacitors should be removed and recycled separately.',
+                                workflow: '1. Disconnect from power source. 2. Remove from device. 3. Separate capacitors. 4. Sort metals and plastics.',
+                                image: 'https://picsum.photos/seed/power-supply/400/300.jpg'
+                            },
+                            {
+                                name: 'Circuit Board',
+                                description: 'Main processing unit with CPU, RAM, and connections.',
+                                materials: 'Made of fiberglass, copper traces, gold/silver connectors, and various soldered components.',
+                                recycling: 'Gold and silver can be recovered through chemical processes. Copper can be smelted.',
+                                workflow: '1. Remove from device. 2. Desolder components if valuable. 3. Shred board into small pieces.',
+                                image: 'https://picsum.photos/seed/circuit-board/400/300.jpg'
+                            },
+                            {
+                                name: 'Battery',
+                                description: 'Provides portable power for mobile devices.',
+                                materials: 'Contain lithium, cobalt, nickel, cadmium, and plastic casings.',
+                                recycling: 'Specialized facilities can recover valuable metals like lithium, cobalt, and nickel.',
+                                workflow: '1. Remove battery safely. 2. Sort by type (Li-ion, NiCd, etc.). 3. Transport to specialized facilities.',
+                                image: 'https://picsum.photos/seed/electronic-battery/400/300.jpg'
+                            },
+                            {
+                                name: 'Display',
+                                description: 'Visual output interface for user interaction.',
+                                materials: 'Contain glass, liquid crystals, rare earth elements, and sometimes mercury.',
+                                recycling: 'Glass can be recycled. Rare earth elements are valuable and should be recovered.',
+                                workflow: '1. Remove display carefully. 2. Separate from backlight if possible. 3. Remove mercury if present.',
+                                image: 'https://picsum.photos/seed/electronic-display/400/300.jpg'
+                            }
+                        ];
+                        
+                        genericComponents.forEach(component => {
+                            const componentCard = document.createElement('div');
+                            componentCard.className = 'component-card';
+                            componentCard.innerHTML = `
+                                <div class="component-image-container">
+                                    <img src="${component.image}" alt="${component.name}" class="component-image">
+                                </div>
+                                <div class="component-details">
+                                    <div class="component-name">${component.name}</div>
+                                    <div class="component-description">${component.description}</div>
+                                    <div class="component-info">
+                                        <h4>Materials</h4>
+                                        <p>${component.materials}</p>
+                                        <h4>Recycling</h4>
+                                        <p>${component.recycling}</p>
+                                        <h4>Workflow</h4>
+                                        <p>${component.workflow}</p>
+                                    </div>
+                                </div>
+                            `;
+                            componentsGrid.appendChild(componentCard);
+                        });
+                    }
+                    
+                    // Show modal
+                    modal.style.display = 'block';
+                }
+            });
+        });
+
+        // Close modal
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Contact form
+        const contactForm = document.getElementById('contact-form');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple form validation
+            if (name && email && message) {
+                // In a real application, you would send this data to a server
+                alert(`Thank you for your message, ${name}! We'll get back to you at ${email} soon.`);
+                contactForm.reset();
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+    </script>
+</body>
+</html>

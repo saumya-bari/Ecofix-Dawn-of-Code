@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFix - Luxury E-Waste Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            /* Dark Theme Colors */
+            --bg-color: #0d1117;
+            --text-color: #e2e8f0;
+            --header-bg: rgba(13, 17, 23, 0.95);
+            --card-bg: #1f2937;
+            --button-bg-blue: #3b82f6;
+            --button-bg-gray: rgba(55, 65, 81, 0.5);
+            --border-color: #4b5563;
+            --shadow-color: rgba(3, 105, 161, 0.3);
+            --gradient-start: #6EE7B7;
+            --gradient-end: #3B82F6;
+        }
+
+        .light-mode {
+            /* Light Theme Colors */
+            --bg-color: #f3f4f6;
+            --text-color: #111827;
+            --header-bg: rgba(243, 244, 246, 0.95);
+            --card-bg: #e5e7eb;
+            --button-bg-blue: #2563eb;
+            --button-bg-gray: rgba(229, 231, 235, 0.5);
+            --border-color: #9ca3af;
+            --shadow-color: rgba(99, 102, 241, 0.3);
+            --gradient-start: #10B981;
+            --gradient-end: #6366F1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        .text-gradient {
+            background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .mobile-services-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-services-menu.is-open {
+            max-height: 200px; /* Adjust as needed */
+        }
+        .desktop-services-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+        }
+        .desktop-services-menu.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        /* New CSS for the arrow animation */
+        .arrow-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .arrow-rotate {
+            transform: rotate(180deg);
+        }
+
+        /* New CSS for scroll animation */
+        .fade-in-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .fade-in-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Effect CSS */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--text-color);
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Side Panel CSS */
+        .side-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            height: 100%;
+            width: 320px;
+            max-width: 80%;
+            background-color: var(--card-bg);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            transition: right 0.3s ease-in-out;
+            z-index: 55;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            border-top-left-radius: 1rem;
+            border-bottom-left-radius: 1rem;
+            
+            /* Custom Scrollbar for the side panel */
+            overflow-y: auto;
+            scrollbar-width: thin; /* Firefox */
+            scrollbar-color: var(--border-color) transparent; /* Firefox */
+        }
+
+        .side-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+        .side-panel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .side-panel::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+            border-radius: 10px;
+        }
+
+        .side-panel.is-open {
+            right: 0;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(2px);
+            z-index: 50;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+        .overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Profile picture styling */
+        .profile-picture {
+            position: relative;
+            border: 4px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-picture:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--gradient-end);
+        }
+
+        /* Profile name styling */
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        /* Navigation item styling */
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .nav-item:hover {
+            background-color: var(--bg-color);
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="absolute top-0 left-0 right-0 z-50 p-6 md:p-8">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="#" class="text-2xl font-extrabold text-[var(--text-color)]">EcoFix</a>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex space-x-8 items-center">
+
+                     <a href="Home.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Home</a>
+                    <!-- Services Dropdown (Desktop) -->
+                    <div class="relative">
+
+                        <a id="desktop-services-toggle" href="#" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300 flex items-center">
+                            Services
+                            <svg id="desktop-services-arrow" class="ml-2 w-4 h-4 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+                        <div id="desktop-services-menu" class="desktop-services-menu absolute left-0 mt-3 w-48 rounded-lg shadow-lg py-2" style="background-color: var(--card-bg);">
+                            <a href="guide.html" class="block px-4 py-2 text-sm text-[var(--text-color)] hover:bg-[var(--border-color)]">AI Guides</a>
+                            <a href="3D-vedios.html" class="block px-4 py-2 text-sm text-[var(--text-color)] hover:bg-[var(--border-color)]">3D AI Videos</a>
+                            <a href="learning/Learning.html" class="block px-4 py-2 text-sm text-[var(--text-color)] hover:bg-[var(--border-color)]">Learning</a>
+                            <a href="Local-shops.html" class="block px-4 py-2 text-sm text-[var(--text-color)] hover:bg-[var(--border-color)]">Local Shops</a>
+                        </div>
+                    </div>
+                    <a href="about.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">About Us</a>
+                    <a href="contact.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Contact</a>
+                </div>
+                <!-- Theme Toggle Button for both mobile and desktop -->
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-[var(--card-bg)] transition-colors duration-300">
+                    <svg id="moon-icon" class="w-6 h-6 text-[var(--text-color)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                    <svg id="sun-icon" class="w-6 h-6 text-[var(--text-color)] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </button>
+                <!-- Profile Button for both mobile and desktop -->
+                <button id="profile-btn" class="p-1 rounded-full border-2 border-[var(--border-color)] transition-transform transform hover:scale-110 duration-300">
+                    <img src="https://placehold.co/40x40/3B82F6/ffffff?text=U" alt="Profile" class="w-10 h-10 rounded-full profile-picture">
+                </button>
+                <button id="mobile-menu-button" class="md:hidden text-[var(--text-color)] focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-[var(--bg-color)] bg-opacity-95 backdrop-blur-sm flex flex-col items-center justify-center space-y-8 text-[var(--text-color)] text-2xl font-bold transition-transform transform -translate-x-full duration-300 ease-in-out">
+        <button id="close-menu-button" class="absolute top-6 right-6 text-[var(--text-color)] focus:outline-none">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <!-- Mobile Services Dropdown -->
+        <div class="relative">
+            <a id="mobile-services-toggle" href="#" class="hover:text-blue-400 transition-colors duration-300 flex items-center">
+                Services
+                <svg id="mobile-services-arrow" class="ml-2 w-6 h-6 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </a>
+            <div id="mobile-services-menu" class="mobile-services-menu flex flex-col items-center mt-4 text-xl space-y-4">
+                <a href="guide.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">AI Guides</a>
+                <a href="3D-vedios.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">3D AI Videos</a>
+                <a href="learning/Learning.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Learning</a>
+                <a href="Local-shops.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Local Shops</a>
+            </div>
+        </div>
+        <a href="about.html" class="hover:text-blue-400 transition-colors duration-300">About Us</a>
+        <a href="contact.html" class="hover:text-blue-400 transition-colors duration-300">Contact</a>
+    </div>
+
+    <!-- Side Panel -->
+    <aside id="side-panel" class="side-panel">
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="text-2xl font-extrabold text-[var(--text-color)]">My Profile</h3>
+            <button id="close-panel-button" class="p-2 rounded-full hover:bg-[var(--bg-color)] transition-colors duration-300">
+                <svg class="w-6 h-6 text-[var(--text-color)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div class="flex flex-col items-center text-center mb-8">
+            <img src="https://placehold.co/96x96/3B82F6/ffffff?text=U" alt="Profile Picture" class="w-24 h-24 rounded-full profile-picture mb-4">
+            <h4 class="profile-name">John Doe</h4>
+            <p class="text-sm text-[var(--text-color)] opacity-75 profile-email">john.doe@ecofix.com</p>
+        </div>
+        <nav class="space-y-4 flex-grow">
+            <a href="#" class="nav-item">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A12.024 12.024 0 0112 16c2.534 0 4.908.647 6.918 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span class="text-lg ml-4">My Submissions</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-.26.96-.26 1.386 0l5.095 3.128c.426.26.96.26 1.386 0l5.095-3.128a1 1 0 011.386.516l-5.095 9.328a1 1 0 01-1.386.516l-5.095-3.128a1 1 0 01-1.386-.516l5.095-9.328z"></path></svg>
+                <span class="text-lg ml-4">My Orders</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-.26.96-.26 1.386 0l5.095 3.128c.426.26.96.26 1.386 0l5.095-3.128a1 1 0 011.386.516l-5.095 9.328a1 1 0 01-1.386.516l-5.095-3.128a1 1 0 01-1.386-.516l5.095-9.328z"></path></svg>
+                <span class="text-lg ml-4">Settings</span>
+            </a>
+            <a href="login.html" class="nav-item text-red-400 hover:text-red-500">
+                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                <span class="text-lg">Log Out</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center text-center relative py-20">
+        <div class="max-w-4xl px-6">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight text-[var(--text-color)] mb-6">
+                Reinventing the <span class="text-gradient" id="typing-text"></span><span class="cursor"></span>
+            </h1>
+            <p class="text-xl md:text-2xl text-[var(--text-color)] mb-10">
+                Luxurious repair, meticulous recycling, and conscious innovation. We give your devices a second life, and the planet a new beginning.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="Explore.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105" style="background-color: var(--button-bg-blue);">
+                    Explore Services
+                </a>
+                <a href="learm-more.html" class="text-[var(--text-color)] font-bold py-4 px-8 rounded-full border border-[var(--border-color)] transition-colors duration-300" style="background-color: var(--button-bg-gray);">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 fade-in-scroll" style="background-color: var(--card-bg);">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 text-[var(--text-color)]">Our Signature Services</h2>
+            <p class="text-lg md:text-xl text-[var(--text-color)] mb-12">Elevating technology with unparalleled care and precision.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- AI Guides Card -->
+                <div class="p-8 rounded-3xl shadow-2xl transition-transform transform hover:scale-105 duration-300" style="background-color: var(--bg-color); box-shadow: 0 25px 50px -12px var(--shadow-color);">
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-16 h-16 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-[var(--text-color)] mb-2">AI Guides</h3>
+                    <p class="text-[var(--text-color)] leading-relaxed">
+                        Personalized, AI-powered guides to help you repair your devices with step-by-step instructions and expert tips.
+                    </p>
+                </div>
+
+                <!-- 3D AI Videos Card -->
+                <div class="p-8 rounded-3xl shadow-2xl transition-transform transform hover:scale-105 duration-300" style="background-color: var(--bg-color); box-shadow: 0 25px 50px -12px var(--shadow-color);">
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-16 h-16 text-green-500" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.793 10.707L11 15.5V8.5l4.793 2.707a.5.5 0 010 .886z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-[var(--text-color)] mb-2">3D AI Videos</h3>
+                    <p class="text-[var(--text-color)] leading-relaxed">
+                        Immersive, 3D animated videos generated by AI to visually demonstrate complex repair and recycling processes.
+                    </p>
+                </div>
+
+                <!-- Learning Card -->
+                <div class="p-8 rounded-3xl shadow-2xl transition-transform transform hover:scale-105 duration-300" style="background-color: var(--bg-color); box-shadow: 0 25px 50px -12px var(--shadow-color);">
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-16 h-16 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.5l8 4-8 4-8-4 8-4zM2 14.5l10 5 10-5M4 18.5l8 4 8-4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-[var(--text-color)] mb-2">Learning</h3>
+                    <p class="text-[var(--text-color)] leading-relaxed">
+                        A comprehensive resource library with articles, tutorials, and courses on sustainable technology and circular economy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-20 fade-in-scroll" style="background-color: var(--bg-color);">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-6 text-[var(--text-color)]">
+                Begin Your Journey to <span class="text-gradient">Sustainability</span>
+            </h2>
+            <p class="text-lg md:text-xl text-[var(--text-color)] mb-10">
+                Join us in our mission to create a cleaner, more sustainable future, one device at a time.
+            </p>
+            <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-full shadow-lg transition-transform transform hover:scale-105" style="background-color: var(--button-bg-blue);">
+                Contact Us Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10" style="background-color: var(--card-bg);">
+        <div class="max-w-7xl mx-auto px-6 text-center text-[var(--text-color)]">
+            <p>&copy; 2023 EcoFix. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeMenuButton = document.getElementById('close-menu-button');
+
+            const mobileServicesToggle = document.getElementById('mobile-services-toggle');
+            const mobileServicesMenu = document.getElementById('mobile-services-menu');
+            const mobileServicesArrow = document.getElementById('mobile-services-arrow');
+
+            const desktopServicesToggle = document.getElementById('desktop-services-toggle');
+            const desktopServicesMenu = document.getElementById('desktop-services-menu');
+            const desktopServicesArrow = document.getElementById('desktop-services-arrow');
+
+            // Side panel elements
+            const profileBtn = document.getElementById('profile-btn');
+            const sidePanel = document.getElementById('side-panel');
+            const closePanelBtn = document.getElementById('close-panel-button');
+            const overlay = document.getElementById('overlay');
+
+            // Theme toggle logic
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                document.body.classList.remove('light-mode');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+
+            const toggleTheme = () => {
+                document.body.classList.toggle('light-mode');
+                const isLightMode = document.body.classList.contains('light-mode');
+                localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
+                sunIcon.classList.toggle('hidden', !isLightMode);
+                moonIcon.classList.toggle('hidden', isLightMode);
+            };
+
+            themeToggleBtn.addEventListener('click', toggleTheme);
+
+            // Updated dropdown logic for both desktop and mobile
+            [desktopServicesToggle, mobileServicesToggle].forEach(toggle => {
+                toggle.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const menuId = toggle.id.replace('-toggle', '-menu');
+                    const arrowId = toggle.id.replace('-toggle', '-arrow');
+                    
+                    const menu = document.getElementById(menuId);
+                    const arrow = document.getElementById(arrowId);
+
+                    if (menu && arrow) {
+                        menu.classList.toggle('is-open');
+                        arrow.classList.toggle('arrow-rotate');
+                    }
+                });
+            });
+
+            // Mobile menu open/close
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileMenu.classList.remove('-translate-x-full');
+                    mobileMenu.classList.add('translate-x-0');
+                    document.body.style.overflow = 'hidden';
+                }, 10);
+            });
+
+            closeMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            });
+
+            // Close mobile menu on resize to desktop
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('translate-x-0');
+                    mobileMenu.classList.add('-translate-x-full');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Side Panel Open/Close Logic
+            const openPanel = () => {
+                sidePanel.classList.add('is-open');
+                overlay.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closePanel = () => {
+                sidePanel.classList.remove('is-open');
+                overlay.classList.remove('is-open');
+                document.body.style.overflow = 'auto';
+
+                // --- Update profile info after closing the panel ---
+                const userName = localStorage.getItem('user_name') || 'John Doe';
+                const userEmail = localStorage.getItem('user_email') || 'john.doe@ecofix.com';
+                const userPhoto = localStorage.getItem('user_photo') || 'https://placehold.co/40x40/3B82F6/ffffff?text=U';
+
+                document.querySelectorAll('.profile-name').forEach(el => el.textContent = userName);
+                document.querySelectorAll('.profile-email').forEach(el => el.textContent = userEmail);
+                document.querySelectorAll('.profile-picture').forEach(el => el.src = userPhoto);
+            };
+
+            profileBtn.addEventListener('click', openPanel);
+            closePanelBtn.addEventListener('click', closePanel);
+            overlay.addEventListener('click', closePanel);
+
+
+            // Scroll animation logic
+            const observerOptions = {
+                root: null, // Use the viewport as the root
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once it's visible
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.fade-in-scroll');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+
+            // Typing effect for the hero text
+            const textToType = "Future of Technology";
+            const typingSpeed = 75; // milliseconds per character
+            const typingElement = document.getElementById("typing-text");
+            let i = 0;
+
+            function typeWriter() {
+                if (i < textToType.length) {
+                    typingElement.innerHTML += textToType.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, typingSpeed);
+                } else {
+                    // Stop the cursor blink animation after typing is complete
+                    const cursor = document.querySelector(".cursor");
+                    if (cursor) {
+                        cursor.style.animation = "none";
+                    }
+                }
+            }
+
+            typeWriter();
+
+            // Get user info from localStorage
+            const userName = localStorage.getItem('user_name') || 'John Doe';
+            const userEmail = localStorage.getItem('user_email') || 'john.doe@ecofix.com';
+            const userPhoto = localStorage.getItem('user_photo') || 'https://placehold.co/40x40/3B82F6/ffffff?text=U';
+
+            // Update profile elements if they exist
+            const nameEls = document.querySelectorAll('.profile-name');
+            nameEls.forEach(el => el.textContent = userName);
+
+            const emailEls = document.querySelectorAll('.profile-email');
+            emailEls.forEach(el => el.textContent = userEmail);
+
+            const photoEls = document.querySelectorAll('.profile-picture');
+            photoEls.forEach(el => el.src = userPhoto);
+        });
+    </script>
+</body>
+</html>

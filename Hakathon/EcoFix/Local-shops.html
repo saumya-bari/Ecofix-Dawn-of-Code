@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOFIX - Electronic Shop Finder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00D9FF;
+            --secondary-color: #7C4DFF;
+            --accent-color: #FF006E;
+            --tertiary-color: #00E5C9;
+            --light-bg: #F0F7FF;
+            --dark-bg: #0A0E27;
+            --light-text: #1A1F36;
+            --dark-text: #E8EAED;
+            --light-card-bg: #FFFFFF;
+            --dark-card-bg: #151935;
+            --light-shadow: rgba(0, 0, 0, 0.08);
+            --dark-shadow: rgba(0, 0, 0, 0.3);
+            --light-border: #E0E7FF;
+            --dark-border: #2D3748;
+            --gradient-light: linear-gradient(135deg, #00D9FF, #7C4DFF, #FF006E);
+            --gradient-dark: linear-gradient(135deg, #0A0E27, #151935, #1A237E);
+            --gradient-accent: linear-gradient(135deg, #00E5C9, #00D9FF);
+            --gradient-text: linear-gradient(135deg, #00D9FF, #7C4DFF);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        body.light-theme {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(124, 77, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 110, 0.2) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        body.light-theme::before {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(124, 77, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+        }
+        /* Navigation Bar */
+        nav {
+            background: var(--gradient-dark);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        body.light-theme nav {
+            background: var(--gradient-light);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .logo i {
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+        /* Centered Navigation Links */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            margin: 0 2rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: 500;
+            position: relative;
+            transition: opacity 0.3s;
+            font-size: 1.1rem;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        /* Horizontal Theme Toggle Button */
+        .theme-toggle {
+            position: relative;
+            width: 70px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        body.light-theme .theme-toggle {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+        .theme-toggle-slider {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            top: 2.5px;
+            left: 5px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        body.light-theme .theme-toggle-slider {
+            transform: translateX(35px);
+        }
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        body.light-theme .header h1 {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        body.light-theme .header p {
+            color: #6c757d;
+        }
+        /* Search Section */
+        .search-section {
+            background: var(--dark-card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        body.light-theme .search-section {
+            background: var(--light-card-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .search-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+        body.light-theme .search-section::before {
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .search-content {
+            position: relative;
+            z-index: 1;
+        }
+        .location-input {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .location-input input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--dark-border);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--dark-text);
+        }
+        body.light-theme .location-input input {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--light-text);
+            border-color: var(--light-border);
+        }
+        .location-input input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.2);
+        }
+        .btn {
+            padding: 1rem 1.8rem;
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.3);
+        }
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        .location-info {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(124, 77, 255, 0.2));
+            border-radius: 12px;
+            display: none;
+            backdrop-filter: blur(5px);
+        }
+        body.light-theme .location-info {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(124, 77, 255, 0.1));
+        }
+        .location-info p {
+            margin-bottom: 0.5rem;
+        }
+        .location-info p:last-child {
+            margin-bottom: 0;
+        }
+        /* Map Section */
+        .map-container {
+            background: var(--dark-card-bg);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        body.light-theme .map-container {
+            background: var(--light-card-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .map-header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--dark-border);
+        }
+        body.light-theme .map-header {
+            border-bottom-color: var(--light-border);
+        }
+        .map-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        body.light-theme .map-title {
+            color: var(--light-text);
+        }
+        .map-title i {
+            color: var(--primary-color);
+        }
+        .map-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .explore-btn {
+            padding: 0.7rem 1.5rem;
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        .explore-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
+        }
+        /* Footer */
+        footer {
+            background: var(--gradient-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-radius: 20px 20px 0 0;
+        }
+        body.light-theme footer {
+            background: var(--gradient-light);
+        }
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #00D9FF;
+            animation: spin 1s ease-in-out infinite;
+            margin: 2rem auto;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            .nav-links {
+                margin: 1rem 0;
+                flex-grow: 1;
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links a {
+                margin: 0.5rem 0;
+            }
+            .location-input {
+                flex-direction: column;
+            }
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .search-section {
+                padding: 1.5rem;
+            }
+            .map-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .map-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fas fa-bolt"></i>
+            ECOFIX
+        </a>
+        <div class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <button class="theme-toggle" id="theme-toggle">
+            <div class="theme-toggle-slider">
+            </div>
+        </button>
+    </nav>
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <h1>Electronic Shop Finder</h1>
+            <p>Discover the best electronic stores near you with our smart location-based search</p>
+        </div>
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-content">
+                <div class="location-input">
+                    <input type="text" id="location-input" placeholder="Enter your location or use current location">
+                    <button class="btn" id="search-btn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <button class="btn" id="current-location-btn">
+                        <i class="fas fa-location-arrow"></i> Use My Location
+                    </button>
+                </div>
+                <div class="spinner" id="loading-spinner"></div>
+                <div class="location-info" id="location-info">
+                    <p><strong>Your Location:</strong> <span id="user-location"></span></p>
+                </div>
+            </div>
+        </div>
+        <!-- Map Section -->
+        <div class="map-container" id="map-container">
+            <div class="map-header">
+                <div class="map-title">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span id="map-title-text">Showing electronic shops near VIT Bhopal</span>
+                </div>
+                <div class="map-actions">
+                    <a href="https://www.google.com/maps/search/electronic+shops+near+VIT+Bhopal" target="_blank" class="explore-btn">
+                        <i class="fas fa-external-link-alt"></i> Explore Shops
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 ECOFIX - Electronic Shop Finder. All rights reserved.</p>
+    </footer>
+    <!-- Google Maps API removed: using external Maps link only to avoid missing key/runtime errors -->
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        // Set default theme to dark
+        body.classList.remove('light-theme'); // Ensure no light-theme class
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-theme');
+        });
+        // Location functionality
+        const locationInput = document.getElementById('location-input');
+        const searchBtn = document.getElementById('search-btn');
+        const currentLocationBtn = document.getElementById('current-location-btn');
+        const locationInfo = document.getElementById('location-info');
+        const userLocationSpan = document.getElementById('user-location');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const mapTitleText = document.getElementById('map-title-text');
+        const exploreBtn = document.querySelector('.explore-btn');
+        // Set default location to VIT Bhopal
+        let userLocation = "VIT Bhopal";
+        let userCoordinates = { lat: 23.2599, lng: 77.4126 };
+        // Update Google Maps URL with the current location
+        function updateExploreButton() {
+            const encodedLocation = encodeURIComponent(userLocation);
+            exploreBtn.href = `https://www.google.com/maps/search/electronic+shops+near+${encodedLocation}`;
+        }
+        // Search button click handler
+        searchBtn.addEventListener('click', () => {
+            const searchLocation = locationInput.value.trim();
+            if (searchLocation) {
+                userLocation = searchLocation;
+                mapTitleText.textContent = `Showing electronic shops near ${userLocation}`;
+                displayLocationInfo();
+                showLoadingSpinner();
+                setTimeout(() => {
+                    hideLoadingSpinner();
+                    updateExploreButton();
+                }, 1500);
+            }
+        });
+        // Current location button click handler
+        currentLocationBtn.addEventListener('click', () => {
+            if (navigator.geolocation) {
+                showLoadingSpinner();
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        userCoordinates = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude
+                        };
+                        userLocation = `Latitude: ${userCoordinates.lat.toFixed(4)}, Longitude: ${userCoordinates.lng.toFixed(4)}`;
+                        mapTitleText.textContent = `Showing electronic shops near ${userLocation}`;
+                        displayLocationInfo();
+                        hideLoadingSpinner();
+                        updateExploreButton();
+                    },
+                    (error) => {
+                        console.error("Error getting location:", error);
+                        userLocation = "VIT Bhopal";
+                        mapTitleText.textContent = `Showing electronic shops near ${userLocation}`;
+                        displayLocationInfo();
+                        hideLoadingSpinner();
+                        updateExploreButton();
+                    }
+                );
+            } else {
+                console.error("Geolocation is not supported by this browser.");
+                userLocation = "VIT Bhopal";
+                mapTitleText.textContent = `Showing electronic shops near ${userLocation}`;
+                displayLocationInfo();
+                updateExploreButton();
+            }
+        });
+        // Show loading spinner
+        function showLoadingSpinner() {
+            loadingSpinner.style.display = 'block';
+        }
+        // Hide loading spinner
+        function hideLoadingSpinner() {
+            loadingSpinner.style.display = 'none';
+        }
+        // Display location information
+        function displayLocationInfo() {
+            userLocationSpan.textContent = userLocation;
+            locationInfo.style.display = 'block';
+        }
+        // Initialize the app with default location
+        displayLocationInfo();
+        updateExploreButton();
+    </script>
+</body>
+</html>

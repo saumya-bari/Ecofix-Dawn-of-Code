@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - EcoFix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --bg-color:#0d1117; --text-color:#e2e8f0; --header-bg:rgba(13,17,23,0.95); --card-bg:#1f2937; --border-color:#4b5563; --gradient-start:#6EE7B7; --gradient-end:#3B82F6; }
+        .light-mode { --bg-color:#f3f4f6; --text-color:#111827; --header-bg:rgba(243,244,246,0.95); --card-bg:#e5e7eb; --border-color:#9ca3af; --gradient-start:#10B981; --gradient-end:#6366F1; }
+        body { font-family:'Inter',sans-serif; background-color:var(--bg-color); color:var(--text-color); }
+        .text-gradient { background-image:linear-gradient(to right,var(--gradient-start),var(--gradient-end)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            const t=document.getElementById('theme-toggle'),s=document.getElementById('sun-icon'),m=document.getElementById('moon-icon');
+            const saved=localStorage.getItem('theme');
+            if(saved==='light'){ document.body.classList.add('light-mode'); s.classList.remove('hidden'); m.classList.add('hidden'); }
+            t.addEventListener('click',()=>{ document.body.classList.toggle('light-mode'); const l=document.body.classList.contains('light-mode'); localStorage.setItem('theme',l?'light':'dark'); s.classList.toggle('hidden',!l); m.classList.toggle('hidden',l); });
+        });
+    </script>
+    </head>
+<body>
+    <header class="sticky top-0 z-50 p-6 md:p-8" style="background-color: var(--header-bg);">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="Home.html" class="text-2xl font-extrabold text-[var(--text-color)]">EcoFix</a>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="Home.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Home</a>
+                    <a href="guide.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">AI Guides</a>
+                    <a href="3D-vedios.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">3D AI Videos</a>
+                    <a href="learning/Learning.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Learning</a>
+                    <a href="Local-shops.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Local Shops</a>
+                    <a href="contact.html" class="text-[var(--text-color)] hover:text-blue-400 transition-colors duration-300">Contact</a>
+                </div>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-[var(--card-bg)] transition-colors duration-300">
+                    <svg id="moon-icon" class="w-6 h-6 text-[var(--text-color)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="sun-icon" class="w-6 h-6 text-[var(--text-color)] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <section class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">About <span class="text-gradient">EcoFix</span></h1>
+            <p class="text-lg opacity-80">We extend device lifecycles, reduce e‑waste, and promote responsible recycling.</p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="text-xl font-bold mb-2">Our Mission</h3>
+                <p class="opacity-80">Empower people and businesses to repair, refurbish, and recycle electronics with guided AI and community knowledge.</p>
+            </div>
+            <div class="rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="text-xl font-bold mb-2">What We Do</h3>
+                <p class="opacity-80">Provide step‑by‑step AI guides, 3D visual learning, and local shop discovery to make sustainable choices easy.</p>
+            </div>
+            <div class="rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="text-xl font-bold mb-2">Impact</h3>
+                <p class="opacity-80">Reduce landfill waste, recover valuable materials, and support circular economy initiatives.</p>
+            </div>
+        </section>
+
+        <section class="mt-10 rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+            <h2 class="text-2xl font-bold mb-4">Values</h2>
+            <ul class="list-disc list-inside space-y-2 opacity-90">
+                <li>Safety‑first handling of hazardous components</li>
+                <li>Open knowledge and community contributions</li>
+                <li>Privacy‑aware and secure systems</li>
+                <li>Accessibility and inclusion by design</li>
+            </ul>
+        </section>
+
+        <!-- New section for hackathon project details -->
+        <section class="mt-10 rounded-2xl p-6 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+            <h2 class="text-2xl font-bold mb-4">Project Background</h2>
+            <p class="mb-6 opacity-90">EcoFix was developed as a hackathon project for <span class="font-semibold">Dawn of Codes</span> at <span class="font-semibold">VIT Bhopal University</span>, focusing on sustainable technology solutions.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="rounded-xl p-5 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                    <h3 class="text-xl font-bold mb-2">Project Creator</h3>
+                    <p class="opacity-90">SAUMYA BARI</p>
+                    <p class="text-sm opacity-80 mt-1">Lead Developer & Designer</p>
+                </div>
+                <div class="rounded-xl p-5 border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                    <h3 class="text-xl font-bold mb-2">Project Presentation</h3>
+                    <p class="opacity-90">PUSHKAR CHAUDHARI</p>
+                    <p class="text-sm opacity-80 mt-1">Presentation & Outreach</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-10 mt-10" style="background-color: var(--card-bg);">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p>&copy; 2023 EcoFix. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

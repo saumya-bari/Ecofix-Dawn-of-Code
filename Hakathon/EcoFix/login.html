@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <!-- Use Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure Tailwind to use the 'dark' class for dark mode
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Custom color palette for the theme
+                        primary: '#6366F1', // Indigo 500
+                        secondary: '#4F46E5', // Indigo 600
+                        accent: '#E0E7FF', // Indigo 100
+                        'base-light': '#F9FAFB', // Gray 50
+                        'base-dark': '#111827', // Gray 900
+                        'card-light': '#FFFFFF', // White
+                        'card-dark': '#1F2937', // Gray 800
+                        'text-light': '#374151', // Gray 700
+                        'text-dark': '#E5E7EB', // Gray 200
+                        'input-bg-light': '#E5E7EB', // Gray 200
+                        'input-bg-dark': '#4B5563', // Gray 600
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for the toggle button */
+        .theme-toggle-button {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 50;
+        }
+
+        /*
+            Shiny, flowing gradient animation with more visible waves
+        */
+        @keyframes flowing-curtain-light {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        @keyframes flowing-curtain-dark {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .body-bg {
+            background: linear-gradient(135deg, #F9FAFB 0%, #D1D5DB 25%, #F9FAFB 50%, #D1D5DB 75%, #F9FAFB 100%);
+            background-size: 1000% 1000%;
+            animation: flowing-curtain-light 15s linear infinite;
+            transition: background-color 0.7s ease;
+        }
+
+        .dark .body-bg {
+            background: linear-gradient(135deg, #111827 0%, #1F2937 25%, #111827 50%, #374151 75%, #111827 100%);
+            background-size: 1000% 1000%;
+            animation: flowing-curtain-dark 15s linear infinite;
+        }
+
+        /* Add a subtle glass-like effect to the card */
+        .card {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .dark .card {
+            background-color: rgba(31, 41, 55, 0.8);
+        }
+    </style>
+</head>
+<body class="body-bg text-text-light dark:text-text-dark flex items-center justify-center min-h-screen p-4">
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle-button p-3 rounded-full shadow-lg bg-card-light dark:bg-card-dark text-text-light dark:text-text-dark transition-all duration-300 transform hover:scale-110">
+        <!-- Sun icon -->
+        <svg id="sun-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <!-- Moon icon -->
+        <svg id="moon-icon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+    </button>
+
+    <!-- Login Card Container -->
+    <div class="card w-full max-w-sm mx-auto shadow-2xl rounded-2xl p-8 space-y-6 transition-colors duration-300 border border-gray-200 dark:border-gray-700">
+        
+        <div class="text-center space-y-2">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">Welcome</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Log in to your account</p>
+        </div>
+
+        <!-- Login Form -->
+        <form class="space-y-4">
+            <!-- Email Address Field -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required class="w-full px-4 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-input-bg-light dark:bg-input-bg-dark dark:text-text-dark focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500">
+            </div>
+            
+            <!-- Password Field -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required class="w-full px-4 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-input-bg-light dark:bg-input-bg-dark dark:text-text-dark focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500">
+            </div>
+
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center">
+                    <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-primary rounded border-gray-300 focus:ring-primary">
+                    <label for="remember-me" class="ml-2 block text-gray-700 dark:text-gray-300">Remember me</label>
+                </div>
+                <a href="#" class="font-medium text-primary hover:underline">Forgot password?</a>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="w-full bg-primary text-white font-semibold py-2.5 rounded-lg shadow-md hover:bg-secondary focus:outline-none focus:ring-4 focus:ring-primary focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105">
+              <a href="Home.html">Log in</a>
+            </button>
+        </form>
+
+        <div class="text-center text-sm text-gray-500 dark:text-gray-400">
+            Don't have an account? <a href="register.html" class="text-primary hover:underline font-semibold transition-colors duration-200">Register now</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const htmlElement = document.documentElement;
+
+            // Function to set the theme
+            const setTheme = (theme) => {
+                if (theme === 'dark') {
+                    htmlElement.classList.add('dark');
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    htmlElement.classList.remove('dark');
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                    localStorage.setItem('theme', 'light');
+                }
+            };
+
+            // Check for saved theme preference or system preference
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme) {
+                setTheme(savedTheme);
+            } else if (prefersDark) {
+                setTheme('dark');
+            } else {
+                setTheme('light');
+            }
+
+            // Event listener for the theme toggle button
+            themeToggleBtn.addEventListener('click', () => {
+                if (htmlElement.classList.contains('dark')) {
+                    setTheme('light');
+                } else {
+                    setTheme('dark');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

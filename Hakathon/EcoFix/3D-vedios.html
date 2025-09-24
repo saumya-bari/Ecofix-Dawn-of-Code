@@ -1,0 +1,3585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecofix - Electronics & IoT Assembly Tutorials</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Theme */
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme (Default) */
+            --primary-color: #60a5fa;
+            --secondary-color: #3b82f6;
+            --accent-color: #2563eb;
+            --text-dark: #f9fafb;
+            --text-light: #d1d5db;
+            --bg-light: #111827;
+            --bg-white: #1f2937;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-toggle button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--bg-white);
+            color: var(--primary-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 3rem 0;
+            background-color: var(--bg-white);
+            transition: background-color 0.3s;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background-color: var(--bg-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .category-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Featured Videos */
+        .featured-videos {
+            padding: 3rem 0;
+        }
+
+        .video-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background-color: var(--bg-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            background-color: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(37, 99, 235, 0.8);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-button:hover {
+            background-color: var(--primary-color);
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        .video-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Video Player Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-player-container {
+            background-color: var(--bg-white);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 500px;
+            background-color: #000;
+        }
+
+        .video-controls {
+            background-color: var(--bg-light);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .volume-slider, .speed-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .slider {
+            width: 100px;
+            height: 5px;
+            border-radius: 5px;
+            background: var(--text-light);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .speed-selector select {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            border: 1px solid var(--text-light);
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            background-color: rgba(255, 0, 0, 0.7);
+        }
+
+        /* 3D Viewer Section */
+        .viewer-section {
+            background-color: var(--bg-white);
+            padding: 3rem 0;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .viewer-container {
+            background-color: var(--bg-light);
+            border-radius: 10px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .viewer-placeholder {
+            color: var(--text-light);
+        }
+
+        .viewer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .control-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: rgb(5, 84, 231);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid #4b5563;
+            color: #37383b;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+            }
+
+            .theme-toggle {
+                margin-top: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-player-container {
+                width: 95%;
+            }
+
+            .video-player {
+                height: 300px;
+            }
+
+            .video-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .control-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>Ecofix</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+            <div class="theme-toggle">
+                <button id="theme-toggle-btn">
+                    <i class="fas fa-sun"></i>
+                    <span>Light</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Master Electronics & IoT Assembly in 3D</h1>
+            <p>Explore interactive 3D tutorials for assembling and dismantling electronic equipment, IoT components, and all types of electronic appliances</p>
+            <a href="#videos" class="btn">Browse Tutorials</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Equipment Categories</h2>
+            <div class="category-grid">
+                <!-- Large Household Appliances -->
+                <div class="category-card">
+                    <i class="fas fa-home"></i>
+                    <h3>Large Household Appliances</h3>
+                    <p>Refrigerators, AC units, washing machines, dishwashers, stoves, microwaves</p>
+                </div>
+                
+                <!-- Small Household Appliances -->
+                <div class="category-card">
+                    <i class="fas fa-blender"></i>
+                    <h3>Small Household Appliances</h3>
+                    <p>Toasters, kettles, vacuum cleaners, coffee makers, hair dryers, fans, irons</p>
+                </div>
+                
+                <!-- IT and Telecommunication Equipment -->
+                <div class="category-card">
+                    <i class="fas fa-laptop"></i>
+                    <h3>IT & Telecommunication</h3>
+                    <p>Computers, monitors, printers, mobile phones, routers, modems, networking equipment</p>
+                </div>
+                
+                <!-- Consumer Electronics -->
+                <div class="category-card">
+                    <i class="fas fa-tv"></i>
+                    <h3>Consumer Electronics</h3>
+                    <p>Televisions, stereos, audio recorders, game consoles, cameras, radios, remotes</p>
+                </div>
+                
+                <!-- Lighting Equipment -->
+                <div class="category-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Lighting Equipment</h3>
+                    <p>Fluorescent lamps, LED bulbs, high-intensity discharge lamps</p>
+                </div>
+                
+                <!-- Electrical and Electronic Tools -->
+                <div class="category-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Electrical & Electronic Tools</h3>
+                    <p>Drills, saws, welding equipment, gardening tools with electrical components</p>
+                </div>
+                
+                <!-- Toys, Leisure, and Sports Equipment -->
+                <div class="category-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Toys & Sports Equipment</h3>
+                    <p>Video games, electric trains, sports equipment with electrical components</p>
+                </div>
+                
+                <!-- Medical Devices -->
+                <div class="category-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Medical Devices</h3>
+                    <p>Cardiology equipment, dialysis machines, ventilators</p>
+                </div>
+                
+                <!-- Other E-waste -->
+                <div class="category-card">
+                    <i class="fas fa-battery-full"></i>
+                    <h3>Other E-waste</h3>
+                    <p>Batteries, cables, circuit boards, storage devices, solar panels</p>
+                </div>
+                
+                <!-- IoT Components -->
+                <div class="category-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>IoT Components</h3>
+                    <p>Microcontrollers, sensors, communication modules, power systems</p>
+                </div>
+                
+                <!-- Smart Home -->
+                <div class="category-card">
+                    <i class="fas fa-home"></i>
+                    <h3>Smart Home</h3>
+                    <p>Home automation systems, IoT devices, smart appliances</p>
+                </div>
+                
+                <!-- Tools & Equipment -->
+                <div class="category-card">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Tools & Equipment</h3>
+                    <p>Soldering stations, multimeters, oscilloscopes, repair tools</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Videos Section -->
+    <section class="featured-videos" id="videos">
+        <div class="container">
+            <h2 class="section-title">Featured Tutorials</h2>
+            
+            <!-- Large Household Appliances -->
+            <div class="video-section">
+                <h3 class="section-subtitle">1. Large Household Appliances</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="refrigerator-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/refrigerator-repair/400/300.jpg" alt="Refrigerator Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Refrigerator Thermostat Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 21:10</span>
+                                <span><i class="far fa-eye"></i> 3.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="freezer-defrost">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/freezer-defrost/400/300.jpg" alt="Freezer Defrost">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Freezer Defrost System Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:45</span>
+                                <span><i class="far fa-eye"></i> 2.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="ac-unit">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/ac-unit/400/300.jpg" alt="AC Unit">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>AC Unit Compressor Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 25:30</span>
+                                <span><i class="far fa-eye"></i> 4.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="washing-machine">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/washing-machine/400/300.jpg" alt="Washing Machine">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Washing Machine Pump Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 24:30</span>
+                                <span><i class="far fa-eye"></i> 2.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="dryer-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/dryer-repair/400/300.jpg" alt="Dryer Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Clothes Dryer Heating Element</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 19:15</span>
+                                <span><i class="far fa-eye"></i> 3.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="dishwasher">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/dishwasher/400/300.jpg" alt="Dishwasher">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Dishwasher Spray Arm Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:40</span>
+                                <span><i class="far fa-eye"></i> 2.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electric-oven">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electric-oven/400/300.jpg" alt="Electric Oven">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Oven Temperature Sensor</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 22:10</span>
+                                <span><i class="far fa-eye"></i> 3.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="microwave-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/microwave-repair/400/300.jpg" alt="Microwave Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Microwave Magnetron Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:20</span>
+                                <span><i class="far fa-eye"></i> 4.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="garbage-disposal">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/garbage-disposal/400/300.jpg" alt="Garbage Disposal">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Garbage Disposal Motor Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 17:30</span>
+                                <span><i class="far fa-eye"></i> 2.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="water-heater">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/water-heater/400/300.jpg" alt="Water Heater">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Water Heater Thermostat</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:15</span>
+                                <span><i class="far fa-eye"></i> 3.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Small Household Appliances -->
+            <div class="video-section">
+                <h3 class="section-subtitle">2. Small Household Appliances</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="toaster-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/toaster-repair/400/300.jpg" alt="Toaster Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Toaster Heating Element Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 12:45</span>
+                                <span><i class="far fa-eye"></i> 1.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electric-kettle">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electric-kettle/400/300.jpg" alt="Electric Kettle">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Kettle Thermostat Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:30</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="vacuum-cleaner">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/vacuum-cleaner/400/300.jpg" alt="Vacuum Cleaner">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Bagless Vacuum Motor Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:40</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="coffee-machine">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/coffee-machine/400/300.jpg" alt="Coffee Machine">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Coffee Machine Descaling & Maintenance</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 12:25</span>
+                                <span><i class="far fa-eye"></i> 1.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="hair-dryer">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/hair-dryer/400/300.jpg" alt="Hair Dryer">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Hair Dryer Motor & Heating Element</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 10:15</span>
+                                <span><i class="far fa-eye"></i> 1.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electric-fan">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electric-fan/400/300.jpg" alt="Electric Fan">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Fan Motor Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:20</span>
+                                <span><i class="far fa-eye"></i> 2.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electric-iron">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electric-iron/400/300.jpg" alt="Electric Iron">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Thermostat Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 11:40</span>
+                                <span><i class="far fa-eye"></i> 1.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="blender-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/blender-repair/400/300.jpg" alt="Blender Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Blender Motor & Blade Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:10</span>
+                                <span><i class="far fa-eye"></i> 2.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="food-processor">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/food-processor/400/300.jpg" alt="Food Processor">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Food Processor Motor Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:45</span>
+                                <span><i class="far fa-eye"></i> 1.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="slow-cooker">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/slow-cooker/400/300.jpg" alt="Slow Cooker">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Slow Cooker Heating Element Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 13:20</span>
+                                <span><i class="far fa-eye"></i> 1.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- IT and Telecommunication Equipment -->
+            <div class="video-section">
+                <h3 class="section-subtitle">3. IT and Telecommunication Equipment</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="desktop-pc">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/desktop-pc/400/300.jpg" alt="Desktop PC">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Desktop PC Assembly Guide</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 30:45</span>
+                                <span><i class="far fa-eye"></i> 9.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="laptop-upgrade">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/laptop-upgrade/400/300.jpg" alt="Laptop Upgrade">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Laptop RAM & SSD Upgrade</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 25:10</span>
+                                <span><i class="far fa-eye"></i> 7.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="monitor-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/monitor-repair/400/300.jpg" alt="Monitor Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Monitor Power Board Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:15</span>
+                                <span><i class="far fa-eye"></i> 4.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="printer-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/printer-repair/400/300.jpg" alt="Printer Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Printer Head Cleaning & Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:30</span>
+                                <span><i class="far fa-eye"></i> 3.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="iphone-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/iphone-repair/400/300.jpg" alt="iPhone Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smartphone Screen Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:45</span>
+                                <span><i class="far fa-eye"></i> 5.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="router-setup">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/router-setup/400/300.jpg" alt="Router Setup">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Router Configuration & Security</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:30</span>
+                                <span><i class="far fa-eye"></i> 4.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="modem-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/modem-repair/400/300.jpg" alt="Modem Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>DSL Modem Power Circuit Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:20</span>
+                                <span><i class="far fa-eye"></i> 2.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="landline-phone">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/landline-phone/400/300.jpg" alt="Landline Phone">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Cordless Phone Battery Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 12:10</span>
+                                <span><i class="far fa-eye"></i> 1.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="server-maintenance">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/server-maintenance/400/300.jpg" alt="Server Maintenance">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Server RAM & Hard Drive Upgrade</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 28:30</span>
+                                <span><i class="far fa-eye"></i> 3.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="network-switch">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/network-switch/400/300.jpg" alt="Network Switch">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Network Switch Port Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:45</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Consumer Electronics -->
+            <div class="video-section">
+                <h3 class="section-subtitle">4. Consumer Electronics</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="smart-tv">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smart-tv/400/300.jpg" alt="Smart TV">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart TV Main Board Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 24:30</span>
+                                <span><i class="far fa-eye"></i> 5.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="gaming-console">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/gaming-console/400/300.jpg" alt="Gaming Console">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Gaming Console Controller Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:15</span>
+                                <span><i class="far fa-eye"></i> 4.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="camera-repair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/camera-repair/400/300.jpg" alt="Camera Repair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Digital Camera Sensor Cleaning</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 22:45</span>
+                                <span><i class="far fa-eye"></i> 3.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="portable-speaker">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/portable-speaker/400/300.jpg" alt="Portable Speaker">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Portable Speaker Battery Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:20</span>
+                                <span><i class="far fa-eye"></i> 3.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="smartwatch">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smartwatch/400/300.jpg" alt="Smartwatch">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smartwatch Band Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:30</span>
+                                <span><i class="far fa-eye"></i> 2.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="headphones">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/headphones/400/300.jpg" alt="Headphones">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Headphone Jack Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 17:25</span>
+                                <span><i class="far fa-eye"></i> 3.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="e-reader">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/e-reader/400/300.jpg" alt="E-reader">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>E-reader Screen Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 19:40</span>
+                                <span><i class="far fa-eye"></i> 2.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="drone">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/drone/400/300.jpg" alt="Drone">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Drone Propeller Motor Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 21:10</span>
+                                <span><i class="far fa-eye"></i> 3.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="digital-photo-frame">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/digital-photo-frame/400/300.jpg" alt="Digital Photo Frame">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Digital Photo Frame Display Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:45</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="fitness-tracker">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/fitness-tracker/400/300.jpg" alt="Fitness Tracker">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Fitness Tracker Battery</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:20</span>
+                                <span><i class="far fa-eye"></i> 1.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lighting Equipment -->
+            <div class="video-section">
+                <h3 class="section-subtitle">5. Lighting Equipment</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="led-bulb">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/led-bulb/400/300.jpg" alt="LED Bulb">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>LED Bulb Driver Circuit Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:30</span>
+                                <span><i class="far fa-eye"></i> 3.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="smart-light-bulb">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smart-light-bulb/400/300.jpg" alt="Smart Light Bulb">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Light Bulb Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 12:15</span>
+                                <span><i class="far fa-eye"></i> 2.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="fluorescent-lamp">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/fluorescent-lamp/400/300.jpg" alt="Fluorescent Lamp">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Fluorescent Lamp Ballast Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:45</span>
+                                <span><i class="far fa-eye"></i> 2.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="led-strip">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/led-strip/400/300.jpg" alt="LED Strip">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>LED Strip Light Installation</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:20</span>
+                                <span><i class="far fa-eye"></i> 3.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="motion-sensor-light">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/motion-sensor-light/400/300.jpg" alt="Motion Sensor Light">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Motion Sensor Light Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:30</span>
+                                <span><i class="far fa-eye"></i> 2.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="dimmer-switch">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/dimmer-switch/400/300.jpg" alt="Dimmer Switch">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Dimmer Switch Installation</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 13:45</span>
+                                <span><i class="far fa-eye"></i> 2.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="led-floodlight">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/led-floodlight/400/300.jpg" alt="LED Floodlight">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>LED Floodlight Heat Sink</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 17:10</span>
+                                <span><i class="far fa-eye"></i> 2.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="smart-lighting-controller">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smart-lighting-controller/400/300.jpg" alt="Smart Lighting Controller">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Lighting Controller Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 19:20</span>
+                                <span><i class="far fa-eye"></i> 3.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="emergency-light">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/emergency-light/400/300.jpg" alt="Emergency Light">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Emergency Light Battery Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 11:40</span>
+                                <span><i class="far fa-eye"></i> 1.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="christmas-lights">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/christmas-lights/400/300.jpg" alt="Christmas Lights">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Christmas Light String Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:15</span>
+                                <span><i class="far fa-eye"></i> 2.6K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Electrical and Electronic Tools -->
+            <div class="video-section">
+                <h3 class="section-subtitle">6. Electrical & Electronic Tools</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="drill-chuck">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/drill-chuck/400/300.jpg" alt="Drill Chuck">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Drill Chuck Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:45</span>
+                                <span><i class="far fa-eye"></i> 2.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="circular-saw">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/circular-saw/400/300.jpg" alt="Circular Saw">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Circular Saw Blade Change</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 12:30</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="soldering-station">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/soldering-station/400/300.jpg" alt="Soldering Station">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Soldering Station Temperature Calibration</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:20</span>
+                                <span><i class="far fa-eye"></i> 3.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="multimeter">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/multimeter/400/300.jpg" alt="Multimeter">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Multimeter Battery Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 10:15</span>
+                                <span><i class="far fa-eye"></i> 2.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="oscilloscope">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/oscilloscope/400/300.jpg" alt="Oscilloscope">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Oscilloscope Probe Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:40</span>
+                                <span><i class="far fa-eye"></i> 2.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="power-drill">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/power-drill/400/300.jpg" alt="Power Drill">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Power Drill Motor Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:30</span>
+                                <span><i class="far fa-eye"></i> 3.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="jigsaw">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/jigsaw/400/300.jpg" alt="Jigsaw">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Jigsaw Blade Installation</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 11:20</span>
+                                <span><i class="far fa-eye"></i> 2.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="laser-level">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/laser-level/400/300.jpg" alt="Laser Level">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Laser Level Calibration</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:55</span>
+                                <span><i class="far fa-eye"></i> 2.6K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="heat-gun">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/heat-gun/400/300.jpg" alt="Heat Gun">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Heat Gun Element Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 13:30</span>
+                                <span><i class="far fa-eye"></i> 2.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="digital-caliper">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/digital-caliper/400/300.jpg" alt="Digital Caliper">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Digital Caliper Battery Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 9:45</span>
+                                <span><i class="far fa-eye"></i> 1.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Toys, Leisure, and Sports Equipment -->
+            <div class="video-section">
+                <h3 class="section-subtitle">7. Toys & Sports Equipment</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="rc-car">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/rc-car/400/300.jpg" alt="RC Car">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Remote Control Car Motor Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 17:30</span>
+                                <span><i class="far fa-eye"></i> 2.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electric-train">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electric-train/400/300.jpg" alt="Electric Train">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Train Track Cleaning</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:15</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="treadmill">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/treadmill/400/300.jpg" alt="Treadmill">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Treadmill Belt Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 22:45</span>
+                                <span><i class="far fa-eye"></i> 3.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="fishing-reel">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/fishing-reel/400/300.jpg" alt="Fishing Reel">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Fishing Reel Maintenance</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:20</span>
+                                <span><i class="far fa-eye"></i> 2.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="rowing-machine">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/rowing-machine/400/300.jpg" alt="Rowing Machine">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Rowing Machine Resistance Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 19:10</span>
+                                <span><i class="far fa-eye"></i> 2.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="vr-headset">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/vr-headset/400/300.jpg" alt="VR Headset">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>VR Headset Strap Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:40</span>
+                                <span><i class="far fa-eye"></i> 3.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electric-skateboard">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electric-skateboard/400/300.jpg" alt="Electric Skateboard">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Skateboard Battery</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:30</span>
+                                <span><i class="far fa-eye"></i> 2.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="gaming-chair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/gaming-chair/400/300.jpg" alt="Gaming Chair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Gaming Chair Motor Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 13:25</span>
+                                <span><i class="far fa-eye"></i> 2.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electric-bicycle">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electric-bicycle/400/300.jpg" alt="Electric Bicycle">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electric Bicycle Battery Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 25:10</span>
+                                <span><i class="far fa-eye"></i> 4.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="pool-pump">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/pool-pump/400/300.jpg" alt="Pool Pump">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Pool Pump Motor Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 21:45</span>
+                                <span><i class="far fa-eye"></i> 3.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Medical Devices -->
+            <div class="video-section">
+                <h3 class="section-subtitle">8. Medical Devices</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="blood-pressure-cuff">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/blood-pressure-cuff/400/300.jpg" alt="Blood Pressure Cuff">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Blood Pressure Cuff Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:30</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="digital-thermometer">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/digital-thermometer/400/300.jpg" alt="Digital Thermometer">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Digital Thermometer Battery</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 8:15</span>
+                                <span><i class="far fa-eye"></i> 1.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="pulse-oximeter">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/pulse-oximeter/400/300.jpg" alt="Pulse Oximeter">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Pulse Oximeter Sensor Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 12:40</span>
+                                <span><i class="far fa-eye"></i> 1.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="nebulizer">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/nebulizer/400/300.jpg" alt="Nebulizer">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Nebulizer Compressor Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:20</span>
+                                <span><i class="far fa-eye"></i> 2.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electronic-stethoscope">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electronic-stethoscope/400/300.jpg" alt="Electronic Stethoscope">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electronic Stethoscope Battery</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 10:30</span>
+                                <span><i class="far fa-eye"></i> 1.6K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="infusion-pump">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/infusion-pump/400/300.jpg" alt="Infusion Pump">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Infusion Pump Tubing Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:45</span>
+                                <span><i class="far fa-eye"></i> 2.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="hearing-aid">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/hearing-aid/400/300.jpg" alt="Hearing Aid">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Hearing Aid Battery Compartment</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 11:20</span>
+                                <span><i class="far fa-eye"></i> 1.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="glucose-meter">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/glucose-meter/400/300.jpg" alt="Glucose Meter">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Glucose Meter Calibration</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 13:50</span>
+                                <span><i class="far fa-eye"></i> 2.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="electronic-scale">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/electronic-scale/400/300.jpg" alt="Electronic Scale">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electronic Scale Sensor Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:30</span>
+                                <span><i class="far fa-eye"></i> 2.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="wheelchair">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/wheelchair/400/300.jpg" alt="Wheelchair">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Wheelchair Motor Maintenance</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:15</span>
+                                <span><i class="far fa-eye"></i> 3.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other E-waste -->
+            <div class="video-section">
+                <h3 class="section-subtitle">9. Other E-waste</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="laptop-battery">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/laptop-battery/400/300.jpg" alt="Laptop Battery">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Laptop Battery Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 22:30</span>
+                                <span><i class="far fa-eye"></i> 4.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="power-bank">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/power-bank/400/300.jpg" alt="Power Bank">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Power Bank Circuit Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:45</span>
+                                <span><i class="far fa-eye"></i> 2.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="usb-hub">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/usb-hub/400/300.jpg" alt="USB Hub">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>USB Hub Port Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:20</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="external-hard-drive">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/external-hard-drive/400/300.jpg" alt="External Hard Drive">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>External Hard Drive Enclosure</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:10</span>
+                                <span><i class="far fa-eye"></i> 3.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="power-adapter">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/power-adapter/400/300.jpg" alt="Power Adapter">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Power Adapter Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:30</span>
+                                <span><i class="far fa-eye"></i> 2.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="car-battery-charger">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/car-battery-charger/400/300.jpg" alt="Car Battery Charger">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Car Battery Charger Repair</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 17:45</span>
+                                <span><i class="far fa-eye"></i> 2.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="solar-panel">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/solar-panel/400/300.jpg" alt="Solar Panel">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Solar Panel Cell Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 24:10</span>
+                                <span><i class="far fa-eye"></i> 3.6K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="ups">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/ups/400/300.jpg" alt="UPS">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Uninterruptible Power Supply Battery</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 19:20</span>
+                                <span><i class="far fa-eye"></i> 2.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="battery-pack">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/battery-pack/400/300.jpg" alt="Battery Pack">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Battery Pack Rebuilding</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 21:30</span>
+                                <span><i class="far fa-eye"></i> 3.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="circuit-board">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/circuit-board/400/300.jpg" alt="Circuit Board">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Electronic Circuit Board Salvage</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:15</span>
+                                <span><i class="far fa-eye"></i> 2.6K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- IoT Components -->
+            <div class="video-section">
+                <h3 class="section-subtitle">10. IoT Components</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="arduino">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/arduino/400/300.jpg" alt="Arduino">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Arduino Board Basic Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 25:40</span>
+                                <span><i class="far fa-eye"></i> 5.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="raspberry-pi">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/raspberry-pi/400/300.jpg" alt="Raspberry Pi">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Raspberry Pi GPIO Configuration</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 23:15</span>
+                                <span><i class="far fa-eye"></i> 4.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="wifi-module">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/wifi-module/400/300.jpg" alt="WiFi Module">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>WiFi Module Integration</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 19:30</span>
+                                <span><i class="far fa-eye"></i> 3.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="bluetooth-sensor">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/bluetooth-sensor/400/300.jpg" alt="Bluetooth Sensor">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Bluetooth Sensor Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 17:25</span>
+                                <span><i class="far fa-eye"></i> 3.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="mqtt-protocol">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/mqtt-protocol/400/300.jpg" alt="MQTT Protocol">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>MQTT Protocol Implementation</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 21:10</span>
+                                <span><i class="far fa-eye"></i> 4.0K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="microcontroller">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/microcontroller/400/300.jpg" alt="Microcontroller">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Microcontroller Programming</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 26:45</span>
+                                <span><i class="far fa-eye"></i> 4.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="iot-platform">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/iot-platform/400/300.jpg" alt="IoT Platform">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>IoT Platform Dashboard Creation</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 22:30</span>
+                                <span><i class="far fa-eye"></i> 3.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="sensor-calibration">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/sensor-calibration/400/300.jpg" alt="Sensor Calibration">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Sensor Calibration Guide</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:40</span>
+                                <span><i class="far fa-eye"></i> 3.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="cloud-service">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/cloud-service/400/300.jpg" alt="Cloud Service">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Cloud Service Integration</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 24:15</span>
+                                <span><i class="far fa-eye"></i> 4.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="edge-computing">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/edge-computing/400/300.jpg" alt="Edge Computing">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Edge Computing Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:30</span>
+                                <span><i class="far fa-eye"></i> 3.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Smart Home -->
+            <div class="video-section">
+                <h3 class="section-subtitle">11. Smart Home</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="smart-lock">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smart-lock/400/300.jpg" alt="Smart Lock">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Lock Installation</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:45</span>
+                                <span><i class="far fa-eye"></i> 3.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="security-camera">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/security-camera/400/300.jpg" alt="Security Camera">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Home Security Camera Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:30</span>
+                                <span><i class="far fa-eye"></i> 4.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="smart-thermostat">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smart-thermostat/400/300.jpg" alt="Smart Thermostat">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Thermostat Programming</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 18:15</span>
+                                <span><i class="far fa-eye"></i> 3.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="voice-assistant">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/voice-assistant/400/300.jpg" alt="Voice Assistant">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Voice Assistant Integration</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 17:20</span>
+                                <span><i class="far fa-eye"></i> 3.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="smart-plug">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smart-plug/400/300.jpg" alt="Smart Plug">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Plug Installation</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 12:30</span>
+                                <span><i class="far fa-eye"></i> 2.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="home-automation-hub">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/home-automation-hub/400/300.jpg" alt="Home Automation Hub">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Home Automation Hub Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 24:10</span>
+                                <span><i class="far fa-eye"></i> 4.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="smart-blinds">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smart-blinds/400/300.jpg" alt="Smart Blinds">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Blinds Motor Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:40</span>
+                                <span><i class="far fa-eye"></i> 3.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="smart-sprinkler">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smart-sprinkler/400/300.jpg" alt="Smart Sprinkler">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Sprinkler System</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 19:25</span>
+                                <span><i class="far fa-eye"></i> 3.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="energy-monitor">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/energy-monitor/400/300.jpg" alt="Energy Monitor">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Home Energy Monitor Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 22:15</span>
+                                <span><i class="far fa-eye"></i> 3.7K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="smoke-detector">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/smoke-detector/400/300.jpg" alt="Smoke Detector">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Smart Smoke Detector Installation</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:50</span>
+                                <span><i class="far fa-eye"></i> 2.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tools & Equipment -->
+            <div class="video-section">
+                <h3 class="section-subtitle">12. Tools & Equipment</h3>
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="soldering-iron">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/soldering-iron/400/300.jpg" alt="Soldering Iron">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Soldering Iron Tip Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 11:30</span>
+                                <span><i class="far fa-eye"></i> 2.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="oscilloscope-probe">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/oscilloscope-probe/400/300.jpg" alt="Oscilloscope Probe">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Oscilloscope Probe Calibration</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 16:45</span>
+                                <span><i class="far fa-eye"></i> 3.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="multimeter-fuse">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/multimeter-fuse/400/300.jpg" alt="Multimeter Fuse">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Multimeter Fuse Replacement</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 9:20</span>
+                                <span><i class="far fa-eye"></i> 2.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="hot-air-station">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/hot-air-station/400/300.jpg" alt="Hot Air Station">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Hot Air Station Nozzle Change</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 13:15</span>
+                                <span><i class="far fa-eye"></i> 2.4K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="logic-analyzer">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/logic-analyzer/400/300.jpg" alt="Logic Analyzer">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Logic Analyzer Setup</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 20:30</span>
+                                <span><i class="far fa-eye"></i> 3.6K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="esd-wrist-strap">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/esd-wrist-strap/400/300.jpg" alt="ESD Wrist Strap">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>ESD Wrist Strap Testing</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 8:45</span>
+                                <span><i class="far fa-eye"></i> 1.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="precision-screwdriver">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/precision-screwdriver/400/300.jpg" alt="Precision Screwdriver">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Precision Screwdriver Set</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 12:10</span>
+                                <span><i class="far fa-eye"></i> 2.3K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="pcb-holder">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/pcb-holder/400/300.jpg" alt="PCB Holder">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>PCB Holder Adjustment</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 10:30</span>
+                                <span><i class="far fa-eye"></i> 1.9K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="desoldering-pump">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/desoldering-pump/400/300.jpg" alt="Desoldering Pump">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Desoldering Pump Maintenance</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 14:20</span>
+                                <span><i class="far fa-eye"></i> 2.5K</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video-id="digital-microscope">
+                        <div class="video-thumbnail">
+                            <img src="https://picsum.photos/seed/digital-microscope/400/300.jpg" alt="Digital Microscope">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Digital Microscope Focus</h3>
+                            <div class="video-meta">
+                                <span><i class="far fa-clock"></i> 15:50</span>
+                                <span><i class="far fa-eye"></i> 2.8K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-player-container">
+            <button class="close-btn" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="video-player" id="videoPlayer">
+                <!-- Video content will be loaded here -->
+            </div>
+            <div class="video-controls">
+                <div class="control-group">
+                    <button class="control-btn" id="playPauseBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <div class="volume-slider">
+                        <i class="fas fa-volume-up"></i>
+                        <input type="range" class="slider" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+                    </div>
+                    <div class="speed-selector">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <select id="speedSelector">
+                            <option value="0.5">0.5x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2x</option>
+                        </select>
+                    </div>
+                    <button class="control-btn" id="downloadBtn">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Ecofix</h3>
+                    <p>Learn electronics and IoT assembly through interactive 3D tutorials. Our platform provides detailed visual guides for hobbyists and professionals.</p>
+                </div>
+              
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Ecofix. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        const body = document.body;
+        const themeIcon = themeToggleBtn.querySelector('i');
+        const themeText = themeToggleBtn.querySelector('span');
+        
+        // Initialize theme - dark is now the default
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        body.setAttribute('data-theme', savedTheme);
+        updateThemeToggle(savedTheme);
+        
+        // Toggle theme on button click
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeToggle(newTheme);
+        });
+        
+        // Update theme toggle button appearance
+        function updateThemeToggle(theme) {
+            if (theme === 'light') {
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'Dark';
+            } else {
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Light';
+            }
+        }
+        
+        // Video Player Modal Functionality
+        const videoModal = document.getElementById('videoModal');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const closeModal = document.getElementById('closeModal');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const speedSelector = document.getElementById('speedSelector');
+        const downloadBtn = document.getElementById('downloadBtn');
+        
+        let currentVideo = null;
+        let isPlaying = false;
+        
+        // Video data (in a real app, this would come from a server)
+        const videoData = {
+            // Large Household Appliances
+            'refrigerator-repair': {
+                title: 'Refrigerator Thermostat Repair',
+                duration: '21:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'freezer-defrost': {
+                title: 'Freezer Defrost System Repair',
+                duration: '18:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'ac-unit': {
+                title: 'AC Unit Compressor Replacement',
+                duration: '25:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'washing-machine': {
+                title: 'Washing Machine Pump Replacement',
+                duration: '24:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'dryer-repair': {
+                title: 'Clothes Dryer Heating Element',
+                duration: '19:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'dishwasher': {
+                title: 'Dishwasher Spray Arm Repair',
+                duration: '16:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'electric-oven': {
+                title: 'Electric Oven Temperature Sensor',
+                duration: '22:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'microwave-repair': {
+                title: 'Microwave Magnetron Replacement',
+                duration: '15:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'garbage-disposal': {
+                title: 'Garbage Disposal Motor Repair',
+                duration: '17:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'water-heater': {
+                title: 'Electric Water Heater Thermostat',
+                duration: '20:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Small Household Appliances
+            'toaster-repair': {
+                title: 'Toaster Heating Element Replacement',
+                duration: '12:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'electric-kettle': {
+                title: 'Electric Kettle Thermostat Repair',
+                duration: '14:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'vacuum-cleaner': {
+                title: 'Bagless Vacuum Motor Replacement',
+                duration: '18:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'coffee-machine': {
+                title: 'Coffee Machine Descaling & Maintenance',
+                duration: '12:25',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'hair-dryer': {
+                title: 'Hair Dryer Motor & Heating Element',
+                duration: '10:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'electric-fan': {
+                title: 'Electric Fan Motor Replacement',
+                duration: '16:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'electric-iron': {
+                title: 'Electric Thermostat Repair',
+                duration: '11:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'blender-repair': {
+                title: 'Blender Motor & Blade Replacement',
+                duration: '14:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'food-processor': {
+                title: 'Food Processor Motor Repair',
+                duration: '16:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'slow-cooker': {
+                title: 'Slow Cooker Heating Element Repair',
+                duration: '13:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // IT and Telecommunication Equipment
+            'desktop-pc': {
+                title: 'Desktop PC Assembly Guide',
+                duration: '30:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'laptop-upgrade': {
+                title: 'Laptop RAM & SSD Upgrade',
+                duration: '25:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'monitor-repair': {
+                title: 'Monitor Power Board Repair',
+                duration: '20:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'printer-repair': {
+                title: 'Printer Head Cleaning & Replacement',
+                duration: '18:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'iphone-repair': {
+                title: 'Smartphone Screen Replacement',
+                duration: '18:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'router-setup': {
+                title: 'Router Configuration & Security',
+                duration: '15:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'modem-repair': {
+                title: 'DSL Modem Power Circuit Repair',
+                duration: '14:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'landline-phone': {
+                title: 'Cordless Phone Battery Replacement',
+                duration: '12:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'server-maintenance': {
+                title: 'Server RAM & Hard Drive Upgrade',
+                duration: '28:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'network-switch': {
+                title: 'Network Switch Port Repair',
+                duration: '16:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Consumer Electronics
+            'smart-tv': {
+                title: 'Smart TV Main Board Replacement',
+                duration: '24:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'gaming-console': {
+                title: 'Gaming Console Controller Repair',
+                duration: '20:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'camera-repair': {
+                title: 'Digital Camera Sensor Cleaning',
+                duration: '22:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'portable-speaker': {
+                title: 'Portable Speaker Battery Replacement',
+                duration: '18:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'smartwatch': {
+                title: 'Smartwatch Band Replacement',
+                duration: '15:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'headphones': {
+                title: 'Headphone Jack Repair',
+                duration: '17:25',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'e-reader': {
+                title: 'E-reader Screen Replacement',
+                duration: '19:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'drone': {
+                title: 'Drone Propeller Motor Repair',
+                duration: '21:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'digital-photo-frame': {
+                title: 'Digital Photo Frame Display Repair',
+                duration: '16:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'fitness-tracker': {
+                title: 'Smart Fitness Tracker Battery',
+                duration: '14:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Lighting Equipment
+            'led-bulb': {
+                title: 'LED Bulb Driver Circuit Repair',
+                duration: '16:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'smart-light-bulb': {
+                title: 'Smart Light Bulb Setup',
+                duration: '12:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'fluorescent-lamp': {
+                title: 'Fluorescent Lamp Ballast Replacement',
+                duration: '18:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'led-strip': {
+                title: 'LED Strip Light Installation',
+                duration: '14:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'motion-sensor-light': {
+                title: 'Motion Sensor Light Repair',
+                duration: '15:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'dimmer-switch': {
+                title: 'Dimmer Switch Installation',
+                duration: '13:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'led-floodlight': {
+                title: 'LED Floodlight Heat Sink',
+                duration: '17:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'smart-lighting-controller': {
+                title: 'Smart Lighting Controller Setup',
+                duration: '19:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'emergency-light': {
+                title: 'Emergency Light Battery Replacement',
+                duration: '11:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'christmas-lights': {
+                title: 'Christmas Light String Repair',
+                duration: '20:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Electrical and Electronic Tools
+            'drill-chuck': {
+                title: 'Drill Chuck Replacement',
+                duration: '15:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'circular-saw': {
+                title: 'Circular Saw Blade Change',
+                duration: '12:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'soldering-station': {
+                title: 'Soldering Station Temperature Calibration',
+                duration: '18:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'multimeter': {
+                title: 'Multimeter Battery Replacement',
+                duration: '10:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'oscilloscope': {
+                title: 'Oscilloscope Probe Repair',
+                duration: '16:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'power-drill': {
+                title: 'Power Drill Motor Replacement',
+                duration: '20:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'jigsaw': {
+                title: 'Jigsaw Blade Installation',
+                duration: '11:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'laser-level': {
+                title: 'Laser Level Calibration',
+                duration: '14:55',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'heat-gun': {
+                title: 'Heat Gun Element Replacement',
+                duration: '13:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'digital-caliper': {
+                title: 'Digital Caliper Battery Replacement',
+                duration: '9:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Toys, Leisure, and Sports Equipment
+            'rc-car': {
+                title: 'Remote Control Car Motor Repair',
+                duration: '17:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'electric-train': {
+                title: 'Electric Train Track Cleaning',
+                duration: '14:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'treadmill': {
+                title: 'Treadmill Belt Replacement',
+                duration: '22:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'fishing-reel': {
+                title: 'Electric Fishing Reel Maintenance',
+                duration: '16:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'rowing-machine': {
+                title: 'Rowing Machine Resistance Repair',
+                duration: '19:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'vr-headset': {
+                title: 'VR Headset Strap Replacement',
+                duration: '15:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'electric-skateboard': {
+                title: 'Electric Skateboard Battery',
+                duration: '18:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'gaming-chair': {
+                title: 'Gaming Chair Motor Repair',
+                duration: '13:25',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'electric-bicycle': {
+                title: 'Electric Bicycle Battery Replacement',
+                duration: '25:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'pool-pump': {
+                title: 'Pool Pump Motor Repair',
+                duration: '21:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Medical Devices
+            'blood-pressure-cuff': {
+                title: 'Blood Pressure Cuff Replacement',
+                duration: '14:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'digital-thermometer': {
+                title: 'Digital Thermometer Battery',
+                duration: '8:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'pulse-oximeter': {
+                title: 'Pulse Oximeter Sensor Repair',
+                duration: '12:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'nebulizer': {
+                title: 'Nebulizer Compressor Replacement',
+                duration: '16:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'electronic-stethoscope': {
+                title: 'Electronic Stethoscope Battery',
+                duration: '10:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'infusion-pump': {
+                title: 'Infusion Pump Tubing Replacement',
+                duration: '18:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'hearing-aid': {
+                title: 'Hearing Aid Battery Compartment',
+                duration: '11:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'glucose-meter': {
+                title: 'Glucose Meter Calibration',
+                duration: '13:50',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'electronic-scale': {
+                title: 'Electronic Scale Sensor Repair',
+                duration: '15:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'wheelchair': {
+                title: 'Wheelchair Motor Maintenance',
+                duration: '20:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Other E-waste
+            'laptop-battery': {
+                title: 'Laptop Battery Replacement',
+                duration: '22:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'power-bank': {
+                title: 'Power Bank Circuit Repair',
+                duration: '16:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'usb-hub': {
+                title: 'USB Hub Port Repair',
+                duration: '14:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'external-hard-drive': {
+                title: 'External Hard Drive Enclosure',
+                duration: '18:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'power-adapter': {
+                title: 'Power Adapter Repair',
+                duration: '15:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'car-battery-charger': {
+                title: 'Car Battery Charger Repair',
+                duration: '17:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'solar-panel': {
+                title: 'Solar Panel Cell Replacement',
+                duration: '24:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'ups': {
+                title: 'Uninterruptible Power Supply Battery',
+                duration: '19:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'battery-pack': {
+                title: 'Battery Pack Rebuilding',
+                duration: '21:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'circuit-board': {
+                title: 'Electronic Circuit Board Salvage',
+                duration: '16:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // IoT Components
+            'arduino': {
+                title: 'Arduino Board Basic Setup',
+                duration: '25:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'raspberry-pi': {
+                title: 'Raspberry Pi GPIO Configuration',
+                duration: '23:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'wifi-module': {
+                title: 'WiFi Module Integration',
+                duration: '19:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'bluetooth-sensor': {
+                title: 'Bluetooth Sensor Setup',
+                duration: '17:25',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'mqtt-protocol': {
+                title: 'MQTT Protocol Implementation',
+                duration: '21:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'microcontroller': {
+                title: 'Microcontroller Programming',
+                duration: '26:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'iot-platform': {
+                title: 'IoT Platform Dashboard Creation',
+                duration: '22:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'sensor-calibration': {
+                title: 'Sensor Calibration Guide',
+                duration: '18:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'cloud-service': {
+                title: 'Cloud Service Integration',
+                duration: '24:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'edge-computing': {
+                title: 'Edge Computing Setup',
+                duration: '20:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Smart Home
+            'smart-lock': {
+                title: 'Smart Lock Installation',
+                duration: '16:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'security-camera': {
+                title: 'Home Security Camera Setup',
+                duration: '20:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'smart-thermostat': {
+                title: 'Smart Thermostat Programming',
+                duration: '18:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'voice-assistant': {
+                title: 'Voice Assistant Integration',
+                duration: '17:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'smart-plug': {
+                title: 'Smart Plug Installation',
+                duration: '12:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'home-automation-hub': {
+                title: 'Home Automation Hub Setup',
+                duration: '24:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'smart-blinds': {
+                title: 'Smart Blinds Motor Replacement',
+                duration: '15:40',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'smart-sprinkler': {
+                title: 'Smart Sprinkler System',
+                duration: '19:25',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'energy-monitor': {
+                title: 'Home Energy Monitor Setup',
+                duration: '22:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'smoke-detector': {
+                title: 'Smart Smoke Detector Installation',
+                duration: '14:50',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            
+            // Tools & Equipment
+            'soldering-iron': {
+                title: 'Soldering Iron Tip Replacement',
+                duration: '11:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'oscilloscope-probe': {
+                title: 'Oscilloscope Probe Calibration',
+                duration: '16:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'multimeter-fuse': {
+                title: 'Multimeter Fuse Replacement',
+                duration: '9:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'hot-air-station': {
+                title: 'Hot Air Station Nozzle Change',
+                duration: '13:15',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'logic-analyzer': {
+                title: 'Logic Analyzer Setup',
+                duration: '20:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'esd-wrist-strap': {
+                title: 'ESD Wrist Strap Testing',
+                duration: '8:45',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'precision-screwdriver': {
+                title: 'Precision Screwdriver Set',
+                duration: '12:10',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'pcb-holder': {
+                title: 'PCB Holder Adjustment',
+                duration: '10:30',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            },
+            'desoldering-pump': {
+                title: 'Desoldering Pump Maintenance',
+                duration: '14:20',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4'
+            },
+            'digital-microscope': {
+                title: 'Digital Microscope Focus',
+                duration: '15:50',
+                src: 'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4'
+            }
+        };
+        
+        // Open video modal when a video card is clicked
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const videoId = this.getAttribute('data-video-id');
+                const videoInfo = videoData[videoId];
+                
+                if (videoInfo) {
+                    currentVideo = videoInfo;
+                    videoPlayer.innerHTML = `
+                        <video id="videoElement" src="${videoInfo.src}" preload="metadata"></video>
+                    `;
+                    
+                    const videoElement = document.getElementById('videoElement');
+                    videoModal.style.display = 'flex';
+                    
+                    // Reset controls
+                    isPlaying = false;
+                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    
+                    // Add event listeners to video element
+                    videoElement.addEventListener('loadedmetadata', function() {
+                        // Video metadata loaded
+                    });
+                    
+                    videoElement.addEventListener('play', function() {
+                        isPlaying = true;
+                        playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    });
+                    
+                    videoElement.addEventListener('pause', function() {
+                        isPlaying = false;
+                        playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    });
+                }
+            });
+        });
+        
+        // Close video modal
+        closeModal.addEventListener('click', function() {
+            videoModal.style.display = 'none';
+            
+            // Stop video playback
+            const videoElement = document.getElementById('videoElement');
+            if (videoElement) {
+                videoElement.pause();
+                videoElement.currentTime = 0;
+            }
+        });
+        
+        // Close modal when clicking outside the video player
+        videoModal.addEventListener('click', function(e) {
+            if (e.target === videoModal) {
+                videoModal.style.display = 'none';
+                
+                // Stop video playback
+                const videoElement = document.getElementById('videoElement');
+                if (videoElement) {
+                    videoElement.pause();
+                    videoElement.currentTime = 0;
+                }
+            }
+        });
+        
+        // Play/Pause button functionality
+        playPauseBtn.addEventListener('click', function() {
+            const videoElement = document.getElementById('videoElement');
+            
+            if (isPlaying) {
+                videoElement.pause();
+            } else {
+                videoElement.play();
+            }
+        });
+        
+        // Volume slider functionality
+        volumeSlider.addEventListener('input', function() {
+            const videoElement = document.getElementById('videoElement');
+            videoElement.volume = this.value;
+        });
+        
+        // Speed selector functionality
+        speedSelector.addEventListener('change', function() {
+            const videoElement = document.getElementById('videoElement');
+            videoElement.playbackRate = parseFloat(this.value);
+        });
+        
+        // Download button functionality
+        downloadBtn.addEventListener('click', function() {
+            if (currentVideo) {
+                // In a real application, this would trigger a download of the actual video file
+                // For this demo, we'll just show a message
+                const notification = document.createElement('div');
+                notification.style.position = 'fixed';
+                notification.style.bottom = '20px';
+                notification.style.right = '20px';
+                notification.style.backgroundColor = 'var(--primary-color)';
+                notification.style.color = 'white';
+                notification.style.padding = '10px 20px';
+                notification.style.borderRadius = '5px';
+                notification.style.zIndex = '1001';
+                notification.textContent = `Download started for: ${currentVideo.title}`;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 3000);
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Category card click functionality
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Placeholder for category filtering functionality
+                const category = this.querySelector('h3').textContent;
+                console.log(`Filtering by category: ${category}`);
+            });
+        });
+
+        // 3D viewer controls (placeholder functionality)
+        const controlButtons = document.querySelectorAll('.control-btn');
+        controlButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const action = this.textContent.trim();
+                console.log(`Viewer action: ${action}`);
+                // Placeholder for 3D viewer controls
+            });
+        });
+
+        // Video card hover effect
+        const videoCards = document.querySelectorAll('.video-card');
+        videoCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Category card hover effect
+        const categoryCards = document.querySelectorAll('.category-card');
+        categoryCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
